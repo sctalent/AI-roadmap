@@ -27,18 +27,91 @@
 <nav class="subnav" aria-label="Library pages"><a href="library.html" aria-current="page">Source Catalog</a><a href="branches.html">Branch Map</a><a href="in-action.html">AI Systems in Action</a><a href="tool-guides.html">Coding Agent Guides</a></nav>
     <div class="page-top">
       <h1>Source Catalog</h1>
-      <p>Find first-party documentation, courses, papers, and engineering reports tied to the learning path.</p>
+      <p>Find free university and company courses alongside official documentation, papers, and engineering guides. Optional API or GPU exercises may have usage costs.</p>
+      <div class="actions"><a class="button" href="library.html?kind=Course#catalog">Browse free courses →</a></div>
     </div>
     <div id="catalog">
       <form class="source-controls" id="source-filters" hidden>
         <label>Search<input type="search" name="query" placeholder="Try CUDA, Codex, or evaluation"></label>
         <label>Branch<select name="branch"><option value="">All branches</option><option value="use">AI Use</option><option value="build">AI Applications &amp; Agents</option><option value="models">Models</option><option value="data">Data</option><option value="gpu">GPUs &amp; Infrastructure</option><option value="eval">Evaluation &amp; Safety</option></select></label>
-        <label>Publisher<select name="publisher"><option value="">All publishers</option><option value="Anthropic">Anthropic</option><option value="Google">Google</option><option value="Hudson">Hudson</option><option value="Hugging Face">Hugging Face</option><option value="LangChain">LangChain</option><option value="llama.cpp">llama.cpp</option><option value="MCP">MCP</option><option value="NVIDIA">NVIDIA</option><option value="OpenAI">OpenAI</option><option value="PyTorch">PyTorch</option><option value="Research">Research</option><option value="vLLM">vLLM</option></select></label>
+        <label>Publisher<select name="publisher"><option value="">All publishers</option><option value="Anthropic">Anthropic</option><option value="Google">Google</option><option value="Hudson">Hudson</option><option value="Hugging Face">Hugging Face</option><option value="LangChain">LangChain</option><option value="llama.cpp">llama.cpp</option><option value="MCP">MCP</option><option value="MIT">MIT</option><option value="NVIDIA">NVIDIA</option><option value="OpenAI">OpenAI</option><option value="PyTorch">PyTorch</option><option value="Research">Research</option><option value="Stanford University">Stanford University</option><option value="UC Berkeley">UC Berkeley</option><option value="vLLM">vLLM</option></select></label>
         <label>Resource type<select name="kind"><option value="">All resource types</option><option value="Case study">Case study</option><option value="Course">Course</option><option value="Docs">Docs</option><option value="Guide">Guide</option><option value="Paper">Paper</option><option value="Repository">Repository</option></select></label>
       </form>
       <p class="meta neutral" id="source-count" role="status" hidden></p>
       <p id="source-empty" hidden>No sources match those filters.</p>
-      <div class="references block"><article class="source-row" data-source data-branch="use" data-publisher="OpenAI" data-kind="Docs">
+      <div class="references block"><article class="source-row" data-source data-branch="models" data-publisher="Hugging Face" data-kind="Course">
+          <h3><a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a></h3>
+          <span class="meta">Hugging Face · Course</span>
+          <p>Study tokenizers, transformers, datasets, and language model workflows. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="PyTorch" data-kind="Course">
+          <h3><a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></h3>
+          <span class="meta">PyTorch · Course</span>
+          <p>Learn tensors, optimization, and the mechanics of a training loop. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Google" data-kind="Course">
+          <h3><a href="https://developers.google.com/machine-learning/crash-course/llm">Introduction to Large Language Models</a></h3>
+          <span class="meta">Google · Course</span>
+          <p>Read this Crash Course module for a beginner-friendly account of tokens, Transformers, and how language models generate text. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://academy.claude.com/courses/claude-platform-101">Claude Platform 101</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Start with lessons 1–3 on API requests and model selection. The lessons are free to read, and live API calls use a metered account. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://academy.claude.com/courses/introduction-to-evals">Introduction to evals</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Learn to turn real task examples into an evaluation set, choose how to grade responses, and compare models and prompts. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="data" data-publisher="Stanford University" data-kind="Course">
+          <h3><a href="https://stanford-cs324.github.io/winter2022/lectures/data/">Stanford CS324 · Data</a></h3>
+          <span class="meta">Stanford University · Course</span>
+          <p>Read the lecture notes on corpus selection, filtering, and dataset documentation. Start with the documentation section if you are assembling an evaluation dataset. <span class="meta neutral">Data</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Interactive Prompt Engineering Tutorial</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Read the notebook examples on instructions, delimiters, and examples in order. Running API-backed cells is optional and may incur charges. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="NVIDIA" data-kind="Course">
+          <h3><a href="https://github.com/NVDLI/llm-applications-with-prompt-engineering">Building LLM Applications With Prompt Engineering</a></h3>
+          <span class="meta">NVIDIA · Course</span>
+          <p>Free Deep Learning Institute notebooks showing prompt-driven applications, structured outputs, and tools. A runtime or hosted endpoint is needed to run the examples. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://academy.claude.com/courses/claude-platform-101/context-management">Claude Platform 101 · Context management</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Jump to lesson 10 for written examples of how context builds up and how compaction and other management strategies change it. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://academy.claude.com/courses/claude-code-in-action">Claude Code in action</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Follow the written lessons on scoping changes, steering longer sessions, and verifying results. Using Claude Code yourself depends on your account access. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Stanford University" data-kind="Course">
+          <h3><a href="https://cs336.stanford.edu/#schedule">Stanford CS336 · Language Modeling from Scratch</a></h3>
+          <span class="meta">Stanford University · Course</span>
+          <p>Start with the public course materials on tokenization, resource accounting, and architectures. Advanced assignments may need GPU compute. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Hugging Face" data-kind="Course">
+          <h3><a href="https://huggingface.co/learn/llm-course/chapter11/1">LLM Course · Supervised Fine-Tuning</a></h3>
+          <span class="meta">Hugging Face · Course</span>
+          <p>Follow the written chapter on training datasets, chat templates, supervised fine-tuning, and parameter-efficient adaptation. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="MIT" data-kind="Course">
+          <h3><a href="https://hanlab.mit.edu/courses/2024-fall-65940">MIT 6.5940 · TinyML and Efficient Deep Learning Computing</a></h3>
+          <span class="meta">MIT · Course</span>
+          <p>Use the free slide decks for lectures 5 and 6 on quantization, then the lectures on LLM inference and acceleration. The slides support self-study. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Stanford University" data-kind="Course">
+          <h3><a href="https://web.stanford.edu/class/cs276/course_schedule.html">Stanford CS276 · Information Retrieval and Web Search</a></h3>
+          <span class="meta">Stanford University · Course</span>
+          <p>Read the public PDFs on indexing, scoring, and retrieval evaluation. These search fundamentals carry over to RAG retrieval. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Hugging Face" data-kind="Course">
+          <h3><a href="https://huggingface.co/learn/agents-course/unit1/introduction">Hugging Face Agents Course</a></h3>
+          <span class="meta">Hugging Face · Course</span>
+          <p>Start with the written lessons on tool definitions and the agent loop, then explore the framework and retrieval units. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="UC Berkeley" data-kind="Course">
+          <h3><a href="https://rdi.berkeley.edu/llm-agents/f24">UC Berkeley CS194/294-196 · Large Language Model Agents</a></h3>
+          <span class="meta">UC Berkeley · Course</span>
+          <p>Use the public slide decks and readings on agent foundations, compound AI systems, and workflow design for an advanced treatment. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Anthropic" data-kind="Course">
+          <h3><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to Model Context Protocol</a></h3>
+          <span class="meta">Anthropic · Course</span>
+          <p>Study the written lessons on MCP clients, servers, tools, resources, and prompts to see where the protocol fits in an application. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Google" data-kind="Course">
+          <h3><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems">Machine Learning Crash Course · Production ML systems</a></h3>
+          <span class="meta">Google · Course</span>
+          <p>Read the module on testing deployments, comparing inference strategies, and monitoring failures across the system. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="OpenAI" data-kind="Docs">
           <h3><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></h3>
           <span class="meta">OpenAI · Docs</span>
           <p>Start a coding session in your repository and check current usage guidance. <span class="meta neutral">AI Use</span></p>
@@ -82,18 +155,10 @@
           <h3><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a></h3>
           <span class="meta">MCP · Docs</span>
           <p>Understand how AI applications connect to tools and contextual resources. <span class="meta neutral">AI Applications &amp; Agents</span></p>
-        </article><article class="source-row" data-source data-branch="models" data-publisher="Hugging Face" data-kind="Course">
-          <h3><a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a></h3>
-          <span class="meta">Hugging Face · Course</span>
-          <p>Study tokenizers, transformers, datasets, and language model workflows. <span class="meta neutral">Models</span></p>
         </article><article class="source-row" data-source data-branch="models" data-publisher="Research" data-kind="Paper">
           <h3><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></h3>
           <span class="meta">Research · Paper</span>
           <p>Read the original Transformer architecture paper. <span class="meta neutral">Models</span></p>
-        </article><article class="source-row" data-source data-branch="models" data-publisher="PyTorch" data-kind="Course">
-          <h3><a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></h3>
-          <span class="meta">PyTorch · Course</span>
-          <p>Learn tensors, optimization, and the mechanics of a training loop. <span class="meta neutral">Models</span></p>
         </article><article class="source-row" data-source data-branch="models" data-publisher="Research" data-kind="Paper">
           <h3><a href="https://arxiv.org/abs/2106.09685">LoRA</a></h3>
           <span class="meta">Research · Paper</span>
@@ -134,6 +199,18 @@
           <h3><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a></h3>
           <span class="meta">Google · Guide</span>
           <p>Read deployment guidance on data, monitoring, and iteration. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Guide">
+          <h3><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></h3>
+          <span class="meta">Anthropic · Guide</span>
+          <p>Read the sections on context assembly and long-running work for concrete examples of just-in-time retrieval, compaction, and durable notes. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="NVIDIA" data-kind="Guide">
+          <h3><a href="https://developer.nvidia.com/blog/even-easier-introduction-cuda/">An Even Easier Introduction to CUDA</a></h3>
+          <span class="meta">NVIDIA · Guide</span>
+          <p>Trace a small CUDA C++ kernel through threads, blocks, and memory, then read the written profiling examples. Running them requires CUDA-capable hardware. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="NVIDIA" data-kind="Guide">
+          <h3><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/">Mastering LLM Techniques · Inference Optimization</a></h3>
+          <span class="meta">NVIDIA · Guide</span>
+          <p>Read the technical explanations of prefill, decode, KV-cache memory, batching, and quantization before interpreting benchmark results. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
         </article></div>
     </div>
   </main>

@@ -153,7 +153,7 @@ function renderHome(): string {
         <article class="card direct">
           <div class="card-top"><h3><a href="library.html">Library</a></h3><span class="card-arrow" aria-hidden="true">↗</span></div>
           <p>Browse first-party docs, courses, papers, and engineering case studies by topic.</p>
-          <div class="card-end"><a href="branches.html">Open the branch map →</a></div>
+          <div class="card-end actions"><a href="library.html?kind=Course#catalog">Browse free courses →</a><a href="branches.html">Branch map</a></div>
         </article>
       </div>
     </section>`;
@@ -191,6 +191,7 @@ function renderStage(stage: Stage, index: number): string {
           <summary>${escape(question)}</summary>
           <p>${escape(answer)}</p>
         </details>${toolGuides}
+        <p><strong>Study next</strong> · ${external(stage.study)}</p>
         <p><strong>Further reading</strong> · ${sources}</p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -298,13 +299,15 @@ function renderLibrary(): string {
   const publishers = [...new Set(SOURCES.map(source => source.publisher))]
     .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
   const kinds = [...new Set(SOURCES.map(source => source.kind))].sort();
-  const results = SOURCES.map(source => `<article class="source-row" data-source data-branch="${source.branch}" data-publisher="${escape(source.publisher)}" data-kind="${source.kind}">
+  const courses = SOURCES.filter(source => source.kind === "Course");
+  const references = SOURCES.filter(source => source.kind !== "Course");
+  const results = [...courses, ...references].map(source => `<article class="source-row" data-source data-branch="${source.branch}" data-publisher="${escape(source.publisher)}" data-kind="${source.kind}">
           <h3>${external(source.key)}</h3>
           <span class="meta">${escape(source.publisher)} · ${source.kind}</span>
           <p>${escape(source.note)} <span class="meta neutral">${escape(branchTitles[source.branch])}</span></p>
         </article>`).join("");
   return `${subnav(LIBRARY_NAV, "library.html", "Library pages")}
-    ${pageTop("Source Catalog", "Find first-party documentation, courses, papers, and engineering reports tied to the learning path.")}
+    ${pageTop("Source Catalog", "Find free university and company courses alongside official documentation, papers, and engineering guides. Optional API or GPU exercises may have usage costs.", '<a class="button" href="library.html?kind=Course#catalog">Browse free courses →</a>')}
     <div id="catalog">
       <form class="source-controls" id="source-filters" hidden>
         <label>Search<input type="search" name="query" placeholder="Try CUDA, Codex, or evaluation"></label>
