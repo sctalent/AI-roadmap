@@ -62,6 +62,7 @@
           <summary>The assistant never saw the policy it should have cited. Which component should you inspect first?</summary>
           <p>Inspect retrieval and context assembly. A generation change by itself cannot restore a document that was never included.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://developers.google.com/machine-learning/crash-course/llm">Introduction to Large Language Models</a></p>
         <p><strong>Further reading</strong> · <a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -83,6 +84,7 @@
           <summary>A response parses as JSON, but it contains an unknown handbook page ID. What check is missing?</summary>
           <p>A semantic check against the allowed document IDs. Successful JSON parsing establishes syntax only.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://academy.claude.com/courses/claude-platform-101">Claude Platform 101</a></p>
         <p><strong>Further reading</strong> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> · <a href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured outputs</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -104,7 +106,8 @@
           <summary>You revise the prompt every time you see a failure in the test set. What has changed?</summary>
           <p>That set has become development data. Use a separate untouched set for the final estimate.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a></p>
+        <p><strong>Study next</strong> · <a href="https://academy.claude.com/courses/introduction-to-evals">Introduction to evals</a></p>
+        <p><strong>Further reading</strong> · <a href="https://stanford-cs324.github.io/winter2022/lectures/data/">Stanford CS324 · Data</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 3 navigation"><a href="#inference">← Previous stage</a><a href="#prompting">Next stage →</a></nav>
@@ -125,7 +128,8 @@
           <summary>The JSON format improves, but factual accuracy drops. How should you report this?</summary>
           <p>Report the two metrics separately and inspect the errors. Better formatting and better accuracy are different outcomes.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
+        <p><strong>Study next</strong> · <a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">Interactive Prompt Engineering Tutorial</a></p>
+        <p><strong>Further reading</strong> · <a href="https://github.com/NVDLI/llm-applications-with-prompt-engineering">Building LLM Applications With Prompt Engineering</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 4 navigation"><a href="#data-evaluation">← Previous stage</a><a href="#context">Next stage →</a></nav>
@@ -146,7 +150,8 @@
           <summary>A shorter context improves latency but loses the correct policy in some cases. What should you measure?</summary>
           <p>Measure how often retrieval and context assembly include supporting evidence, alongside answer accuracy and latency.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://code.claude.com/docs/en/context-window">Claude Code context window</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a> · <a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a></p>
+        <p><strong>Study next</strong> · <a href="https://academy.claude.com/courses/claude-platform-101/context-management">Claude Platform 101 · Context management</a></p>
+        <p><strong>Further reading</strong> · <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> · <a href="https://code.claude.com/docs/en/context-window">Claude Code context window</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a> · <a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 5 navigation"><a href="#prompting">← Previous stage</a><a href="#coding-agents">Next stage →</a></nav>
@@ -168,6 +173,7 @@
           <p>Run the relevant checks yourself and inspect their exit status and coverage of the requested behavior.</p>
         </details>
         <p><a href="tool-guides.html">Open the coding agent guides →</a></p>
+        <p><strong>Study next</strong> · <a href="https://academy.claude.com/courses/claude-code-in-action">Claude Code in action</a></p>
         <p><strong>Further reading</strong> · <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a> · <a href="https://code.claude.com/docs/en/memory">Claude Code instructions and memories</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -189,6 +195,7 @@
           <summary>Training loss falls while validation loss rises. What is a plausible explanation?</summary>
           <p>The system may be overfitting. Check that the split is sound, then compare earlier checkpoints or adjust capacity or regularization.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://cs336.stanford.edu/#schedule">Stanford CS336 · Language Modeling from Scratch</a></p>
         <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a> · <a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -210,6 +217,7 @@
           <summary>Your adapter improves the intended answer format but worsens unrelated tasks. What belongs in the report?</summary>
           <p>Show both results and explain which workload the adapter is suitable for. Report the split, baseline, and evaluation settings.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://huggingface.co/learn/llm-course/chapter11/1">LLM Course · Supervised Fine-Tuning</a></p>
         <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/2106.09685">LoRA</a> · <a href="https://huggingface.co/docs/peft/index">PEFT documentation</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -231,7 +239,8 @@
           <summary>Why might you reject a configuration with the best token throughput?</summary>
           <p>It can exceed a tail-latency target or a memory budget. Optimize throughput within the constraints that the service actually has.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Recorded vLLM concurrency benchmark</a></p>
+        <p><strong>Study next</strong> · <a href="https://developer.nvidia.com/blog/even-easier-introduction-cuda/">An Even Easier Introduction to CUDA</a></p>
+        <p><strong>Further reading</strong> · <a href="https://hanlab.mit.edu/courses/2024-fall-65940">MIT 6.5940 · TinyML and Efficient Deep Learning Computing</a> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Recorded vLLM concurrency benchmark</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 9 navigation"><a href="#fine-tuning">← Previous stage</a><a href="#quantization">Next stage →</a></nav>
@@ -252,7 +261,8 @@
           <summary>Why can a smaller model file still generate more slowly?</summary>
           <p>The runtime may spend extra time unpacking or converting weights, or the hardware may lack an efficient kernel for that representation.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a></p>
+        <p><strong>Study next</strong> · <a href="https://hanlab.mit.edu/courses/2024-fall-65940">MIT 6.5940 · TinyML and Efficient Deep Learning Computing</a></p>
+        <p><strong>Further reading</strong> · <a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/">Mastering LLM Techniques · Inference Optimization</a> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 10 navigation"><a href="#gpus">← Previous stage</a><a href="#rag">Next stage →</a></nav>
@@ -273,6 +283,7 @@
           <summary>The correct passage is retrieved, but the answer claims the opposite. Where do you focus first?</summary>
           <p>Inspect context assembly and generation. Verify that the passage reached the model and was paired with its correct source identifier.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://web.stanford.edu/class/cs276/course_schedule.html">Stanford CS276 · Information Retrieval and Web Search</a></p>
         <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a> · <a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -294,7 +305,8 @@
           <summary>An agent repeatedly queries the same source with the same input. What controls should end the loop?</summary>
           <p>Use a step or time budget plus a stop condition for repeated actions or lack of progress. Record the reason when returning to the user.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a></p>
+        <p><strong>Study next</strong> · <a href="https://huggingface.co/learn/agents-course/unit1/introduction">Hugging Face Agents Course</a></p>
+        <p><strong>Further reading</strong> · <a href="https://rdi.berkeley.edu/llm-agents/f24">UC Berkeley CS194/294-196 · Large Language Model Agents</a> · <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 12 navigation"><a href="#rag">← Previous stage</a><a href="#frameworks">Next stage →</a></nav>
@@ -315,6 +327,7 @@
           <summary>Does adding MCP decide whether the application should approve an action?</summary>
           <p>No. MCP connects the application to a capability. The application enforces approval, access, and task rules.</p>
         </details>
+        <p><strong>Study next</strong> · <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol">Introduction to Model Context Protocol</a></p>
         <p><strong>Further reading</strong> · <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
@@ -336,7 +349,8 @@
           <summary>The new release has unchanged average latency but worse p99. What should guide the rollout?</summary>
           <p>Use the service&#x27;s latency target and investigate which requests got slower. The average can hide a regression for the slowest requests.</p>
         </details>
-        <p><strong>Further reading</strong> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a></p>
+        <p><strong>Study next</strong> · <a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems">Machine Learning Crash Course · Production ML systems</a></p>
+        <p><strong>Further reading</strong> · <a href="https://academy.claude.com/courses/introduction-to-evals">Introduction to evals</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a></p>
         <div class="stage-foot">
           <label hidden><input type="checkbox"> Mark stage complete</label>
           <nav class="actions" aria-label="Stage 14 navigation"><a href="#frameworks">← Previous stage</a><a href="projects.html">Explore projects →</a></nav>
