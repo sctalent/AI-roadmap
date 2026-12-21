@@ -4,18 +4,20 @@ A self-paced reading course for developers who already know basic Python and Git
 
 ## Preview and edit
 
-From the repository root, serve the generated pages with Python 3.10 or later.
+Use Node.js 22 or later. From the repository root, install the pinned dependencies, build the site, and start the local preview.
 
 ```sh
-python3 -m http.server 8000
+npm ci
+npm run build
+npm run preview
 ```
 
-Open [the local site](http://localhost:8000). The site uses plain HTML, CSS, and JavaScript. Progress lives in the current browser.
+Open [the local site](http://127.0.0.1:4173). The TypeScript build produces static HTML pages and the browser script in `assets/site.js`. Progress lives in the current browser.
 
-Edit the curriculum and source catalog in `tools/content.py`, or edit the page templates in `tools/build.py`. Regenerate the root-level HTML after editing either file.
+Edit the curriculum and source catalog in `src/content.ts`, the page templates in `src/build.ts`, or browser behavior in `src/site.ts`. Run `npm run build` after editing and commit the regenerated pages and browser script with their sources.
 
 ```sh
-python3 tools/build.py
+npm run typecheck
 ```
 
 For GitHub Pages, publish from the root of the repository's chosen branch. The generated HTML and assets are ready for a static host. All internal URLs are relative, so the site can also live under a repository subpath.

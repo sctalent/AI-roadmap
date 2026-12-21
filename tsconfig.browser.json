@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "none",
+    "types": [],
+    "strict": true,
+    "noEmitOnError": true,
+    "outFile": "assets/site.js"
+  },
+  "files": ["src/site.ts"]
+}
