@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Optional portfolio projects and an AI research capstone.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Projects | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="projects.html" aria-current="page">Projects</a><a href="library.html">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<div class="page-top">
+      <h1>Projects</h1>
+      <p>Optional portfolio projects for readers who want to turn a topic into a repeatable comparison.</p>
+    </div>
+    <nav class="subnav" aria-label="Project sections">
+      <a href="#project-ideas">Project ideas</a><a href="#gpu-profile">GPU project</a><a href="#capstone">Research capstone</a><a href="#portfolio-examples">Portfolio examples</a>
+    </nav>
+    <section class="block" id="project-ideas" aria-labelledby="ideas-title">
+      <h2 class="section-title" id="ideas-title">Project ideas</h2>
+      <div class="project-list"><article class="card" id="handbook">
+        <p class="meta">Core project</p>
+        <h3>Handbook assistant</h3>
+        <p>Turn a small collection of policies into a question-answering service that cites its evidence.</p>
+        <p><strong>Evidence</strong> · A sample of answerable and unanswerable questions, retrieved passage IDs, supported-answer rate, and two failure examples.</p>
+        <div class="card-end actions"><a href="learning.html#rag">Stage 11 · Search &amp; RAG</a>
+        </div>
+      </article><article class="card" id="agent-use">
+        <p class="meta">Specialization project</p>
+        <h3>Review an AI-generated patch</h3>
+        <p>Run the same contained issue with two context briefs or two coding agents. Record the instructions, changes, and checks.</p>
+        <p><strong>Evidence</strong> · A task brief, two comparable runs, reviewed diffs, test outcomes, and a note on where human review mattered.</p>
+        <div class="card-end actions"><a href="learning.html#coding-agents">Stage 06 · Coding agents</a>
+        </div>
+      </article><article class="card" id="agent-build">
+        <p class="meta">Specialization project</p>
+        <h3>Fixed workflow versus agent</h3>
+        <p>Compare an always-retrieve assistant with a bounded assistant that can choose among read-only sources.</p>
+        <p><strong>Evidence</strong> · Matched cases, task success, tool counts, time, and a failure breakdown.</p>
+        <div class="card-end actions"><a href="learning.html#agents">Stage 12 · Workflows &amp; agentic AI</a>
+        </div>
+      </article><article class="card" id="model-comparison">
+        <p class="meta">Specialization project</p>
+        <h3>Compare model variants</h3>
+        <p>Compare a base model, a tuned variant, and a quantized variant under the same test and runtime settings where supported.</p>
+        <p><strong>Evidence</strong> · A configuration table, task scores, artifact sizes, latency, and documented runtime differences.</p>
+        <div class="card-end actions"><a href="learning.html#quantization">Stage 10 · Quantization &amp; inference</a>
+        </div>
+      </article><article class="card" id="gpu-profile">
+        <p class="meta">Specialization project</p>
+        <h3>Choose a serving configuration</h3>
+        <p>Choose the best observed output throughput under a p99 time-to-first-token budget of 1,000 ms. Use a repeatable live run or the recorded vLLM concurrency benchmark.</p>
+        <p><strong>Evidence</strong> · A table of candidate settings, the highest-throughput setting that meets the budget, and any unmeasured constraints such as peak GPU memory.</p>
+        <div class="card-end actions"><a href="learning.html#gpus">Stage 09 · GPUs &amp; CUDA</a>
+        <a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Read the recorded GPU benchmark ↗</a></div>
+      </article></div>
+    </section>
+    <section class="block callout" id="capstone" aria-labelledby="capstone-title">
+      <h2 id="capstone-title">Research capstone</h2>
+      <p>Take a working baseline from one specialization and test a change someone else can reproduce.</p>
+      <ol class="plain-list">
+        <li><strong>Study.</strong> Form a testable question, read the closest work, and decide the conditions and metrics before comparing results.</li>
+        <li><strong>Compare.</strong> Run the baseline and one change on the same held-out inputs. Explain how you handled variation and report representative failures.</li>
+        <li><strong>Publish.</strong> Record versions, data sources, commands, results, and what the evidence supports. Include an architecture diagram and a repeatable evaluation.</li>
+      </ol>
+    </section>
+    <section class="block" id="portfolio-examples" aria-labelledby="portfolio-title">
+      <h2 class="section-title" id="portfolio-title">Portfolio examples</h2>
+      <div class="grids two">
+        <article class="card"><h3><a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Recorded vLLM concurrency benchmark</a></h3><p>Look at how the report identifies its hardware, model, input and output lengths, and comparison workload.</p></article>
+        <article class="card"><h3><a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a></h3><p>Look at how the authors define baselines and compare retrieval plus generation across tasks.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

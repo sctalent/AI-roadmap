@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find first-party AI documentation, papers, and courses.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Source Catalog | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="projects.html">Projects</a><a href="library.html" aria-current="page">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<nav class="subnav" aria-label="Library pages"><a href="library.html" aria-current="page">Source Catalog</a><a href="branches.html">Branch Map</a><a href="in-action.html">AI Systems in Action</a><a href="tool-guides.html">Coding Agent Guides</a></nav>
+    <div class="page-top">
+      <h1>Source Catalog</h1>
+      <p>Find first-party documentation, courses, papers, and engineering reports tied to the learning path.</p>
+    </div>
+    <div id="catalog">
+      <form class="source-controls" id="source-filters" hidden>
+        <label>Search<input type="search" name="query" placeholder="Try CUDA, Codex, or evaluation"></label>
+        <label>Branch<select name="branch"><option value="">All branches</option><option value="use">AI Use</option><option value="build">AI Applications &amp; Agents</option><option value="models">Models</option><option value="data">Data</option><option value="gpu">GPUs &amp; Infrastructure</option><option value="eval">Evaluation &amp; Safety</option></select></label>
+        <label>Publisher<select name="publisher"><option value="">All publishers</option><option value="Anthropic">Anthropic</option><option value="Google">Google</option><option value="Hudson">Hudson</option><option value="Hugging Face">Hugging Face</option><option value="LangChain">LangChain</option><option value="llama.cpp">llama.cpp</option><option value="MCP">MCP</option><option value="NVIDIA">NVIDIA</option><option value="OpenAI">OpenAI</option><option value="PyTorch">PyTorch</option><option value="Research">Research</option><option value="vLLM">vLLM</option></select></label>
+        <label>Resource type<select name="kind"><option value="">All resource types</option><option value="Case study">Case study</option><option value="Course">Course</option><option value="Docs">Docs</option><option value="Guide">Guide</option><option value="Paper">Paper</option><option value="Repository">Repository</option></select></label>
+      </form>
+      <p class="meta neutral" id="source-count" role="status" hidden></p>
+      <p id="source-empty" hidden>No sources match those filters.</p>
+      <div class="references block"><article class="source-row" data-source data-branch="use" data-publisher="OpenAI" data-kind="Docs">
+          <h3><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></h3>
+          <span class="meta">OpenAI · Docs</span>
+          <p>Start a coding session in your repository and check current usage guidance. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="OpenAI" data-kind="Docs">
+          <h3><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a></h3>
+          <span class="meta">OpenAI · Docs</span>
+          <p>Document conventions and test commands for repository work. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Docs">
+          <h3><a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></h3>
+          <span class="meta">Anthropic · Docs</span>
+          <p>Open a project, understand the available operations, and review proposed changes. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Docs">
+          <h3><a href="https://code.claude.com/docs/en/memory">Claude Code instructions and memories</a></h3>
+          <span class="meta">Anthropic · Docs</span>
+          <p>See where project instructions live and how they enter a session. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Docs">
+          <h3><a href="https://code.claude.com/docs/en/context-window">Claude Code context window</a></h3>
+          <span class="meta">Anthropic · Docs</span>
+          <p>Understand the context used by a coding session. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="use" data-publisher="Anthropic" data-kind="Guide">
+          <h3><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></h3>
+          <span class="meta">Anthropic · Guide</span>
+          <p>Review task instructions, examples, formatting, and context. <span class="meta neutral">AI Use</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="OpenAI" data-kind="Docs">
+          <h3><a href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured outputs</a></h3>
+          <span class="meta">OpenAI · Docs</span>
+          <p>Define machine-readable outputs and handle cases outside the output schema. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read an early approach combining retrieval with generation. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="Anthropic" data-kind="Guide">
+          <h3><a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></h3>
+          <span class="meta">Anthropic · Guide</span>
+          <p>See examples of common workflow and agent designs. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="LangChain" data-kind="Docs">
+          <h3><a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a></h3>
+          <span class="meta">LangChain · Docs</span>
+          <p>Explore an orchestration framework with explicit state and execution steps. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="MCP" data-kind="Docs">
+          <h3><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a></h3>
+          <span class="meta">MCP · Docs</span>
+          <p>Understand how AI applications connect to tools and contextual resources. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Hugging Face" data-kind="Course">
+          <h3><a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a></h3>
+          <span class="meta">Hugging Face · Course</span>
+          <p>Study tokenizers, transformers, datasets, and language model workflows. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read the original Transformer architecture paper. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="PyTorch" data-kind="Course">
+          <h3><a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></h3>
+          <span class="meta">PyTorch · Course</span>
+          <p>Learn tensors, optimization, and the mechanics of a training loop. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2106.09685">LoRA</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read how low-rank updates adapt a pretrained model. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Hugging Face" data-kind="Docs">
+          <h3><a href="https://huggingface.co/docs/peft/index">PEFT documentation</a></h3>
+          <span class="meta">Hugging Face · Docs</span>
+          <p>Review tooling for parameter-efficient fine-tuning. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="llama.cpp" data-kind="Repository">
+          <h3><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></h3>
+          <span class="meta">llama.cpp · Repository</span>
+          <p>Explore local runtimes, quantized model files, and inference backends. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="data" data-publisher="Hugging Face" data-kind="Docs">
+          <h3><a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a></h3>
+          <span class="meta">Hugging Face · Docs</span>
+          <p>Review dataset loading, processing, and splits. <span class="meta neutral">Data</span></p>
+        </article><article class="source-row" data-source data-branch="data" data-publisher="Hugging Face" data-kind="Guide">
+          <h3><a href="https://huggingface.co/docs/hub/datasets-cards">Dataset cards</a></h3>
+          <span class="meta">Hugging Face · Guide</span>
+          <p>Record datasets&#x27; source, composition, intended use, and limits. <span class="meta neutral">Data</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="NVIDIA" data-kind="Docs">
+          <h3><a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a></h3>
+          <span class="meta">NVIDIA · Docs</span>
+          <p>Understand GPU measurement, memory access, and parallel execution. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="vLLM" data-kind="Docs">
+          <h3><a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a></h3>
+          <span class="meta">vLLM · Docs</span>
+          <p>Review serving benchmark workloads and metric definitions. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="Hudson" data-kind="Case study">
+          <h3><a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Recorded vLLM concurrency benchmark</a></h3>
+          <span class="meta">Hudson · Case study</span>
+          <p>Read measured concurrency, latency, and throughput for a fixed RTX 5080 Laptop GPU workload. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="OpenAI" data-kind="Guide">
+          <h3><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></h3>
+          <span class="meta">OpenAI · Guide</span>
+          <p>Design task-specific evaluation data and measure changes against a baseline. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Google" data-kind="Guide">
+          <h3><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a></h3>
+          <span class="meta">Google · Guide</span>
+          <p>Read deployment guidance on data, monitoring, and iteration. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article></div>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

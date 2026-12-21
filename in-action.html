@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore examples of practical AI systems.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>AI Systems in Action | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="projects.html">Projects</a><a href="library.html" aria-current="page">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<nav class="subnav" aria-label="Library pages"><a href="library.html">Source Catalog</a><a href="branches.html">Branch Map</a><a href="in-action.html" aria-current="page">AI Systems in Action</a><a href="tool-guides.html">Coding Agent Guides</a></nav>
+    <div class="page-top">
+      <h1>AI Systems in Action</h1>
+      <p>Follow real tool workflows, research implementations, and measured serving results.</p>
+    </div>
+    <section class="grids two" aria-label="Examples"><article class="card">
+        <p class="meta">Coding agent</p>
+        <h3>Codex in a repository</h3>
+        <p>Follow an issue from task brief through a proposed change and command output. Compare the agent&#x27;s description with the actual diff.</p>
+        <div class="card-end actions"><a href="https://learn.chatgpt.com/docs/codex/cli">Open the example ↗</a><a href="learning.html#coding-agents">Related stage</a></div>
+      </article><article class="card">
+        <p class="meta">Search and evidence</p>
+        <h3>Retrieval-augmented generation</h3>
+        <p>Trace what gets indexed, what gets retrieved, and which evidence makes it into the response.</p>
+        <div class="card-end actions"><a href="https://arxiv.org/abs/2005.11401">Open the example ↗</a><a href="learning.html#rag">Related stage</a></div>
+      </article><article class="card">
+        <p class="meta">GPU serving</p>
+        <h3>vLLM under concurrent load</h3>
+        <p>Read the recorded RTX 5080 Laptop GPU benchmark. Compare the fastest configuration by throughput with the best choice under a tail-latency budget.</p>
+        <div class="card-end actions"><a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Open the example ↗</a><a href="learning.html#gpus">Related stage</a></div>
+      </article><article class="card">
+        <p class="meta">Orchestration</p>
+        <h3>Stateful agent workflows</h3>
+        <p>Identify which work belongs to model calls, which belongs to tools, and where the application resumes after an interruption.</p>
+        <div class="card-end actions"><a href="https://docs.langchain.com/oss/python/langgraph/overview">Open the example ↗</a><a href="learning.html#agents">Related stage</a></div>
+      </article></section>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

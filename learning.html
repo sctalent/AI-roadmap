@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow 14 stages in practical AI engineering.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Learning Path | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html" aria-current="page">Learning Path</a><a href="projects.html">Projects</a><a href="library.html">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<nav class="subnav" aria-label="Curriculum"><a href="learning.html" aria-current="page">Learning Path</a><a href="specializations.html">Specializations</a></nav>
+    <div class="page-top">
+      <h1>Learning Path</h1>
+      <p>Start with the whole system. Follow the stages in order or filter by the part of AI you want to understand.</p>
+    </div>
+    <div class="course">
+      <aside class="stage-aside" aria-label="Stage index">
+        <h2>Learning stages</h2>
+        <div class="progress-box" hidden>
+          <progress id="stage-progress" max="14" value="0" aria-label="Overall course progress"></progress>
+          <span id="progress-text" role="status"></span>
+        </div>
+        <nav aria-label="Learning stages"><a href="#architecture" data-stage-link="architecture"><span>01</span>Whole AI system</a><a href="#inference" data-stage-link="inference"><span>02</span>Python, APIs &amp; local inference</a><a href="#data-evaluation" data-stage-link="data-evaluation"><span>03</span>Data &amp; evaluation</a><a href="#prompting" data-stage-link="prompting"><span>04</span>Prompt engineering</a><a href="#context" data-stage-link="context"><span>05</span>Context engineering</a><a href="#coding-agents" data-stage-link="coding-agents"><span>06</span>Coding agents</a><a href="#pretraining" data-stage-link="pretraining"><span>07</span>LLMs &amp; pretraining</a><a href="#fine-tuning" data-stage-link="fine-tuning"><span>08</span>Fine-tuning</a><a href="#gpus" data-stage-link="gpus"><span>09</span>GPUs &amp; CUDA</a><a href="#quantization" data-stage-link="quantization"><span>10</span>Quantization &amp; inference</a><a href="#rag" data-stage-link="rag"><span>11</span>Search &amp; RAG</a><a href="#agents" data-stage-link="agents"><span>12</span>Workflows &amp; agentic AI</a><a href="#frameworks" data-stage-link="frameworks"><span>13</span>Tools &amp; frameworks</a><a href="#reliability" data-stage-link="reliability"><span>14</span>Deployment &amp; reliability</a></nav>
+      </aside>
+      <div>
+        <section class="callout" aria-label="Prerequisites">
+          <h3>Before you start</h3>
+          <p>Read the course with basic Python and Git. Hardware examples include recorded GPU results so you can follow the performance discussions on any computer.</p>
+        </section>
+        <div class="filters" id="stage-filters" role="group" aria-label="Filter by specialization" hidden><button type="button" data-track-filter="all" aria-pressed="false">All stages</button><button type="button" data-track-filter="use" aria-pressed="false">Use AI Agents</button><button type="button" data-track-filter="build" aria-pressed="false">Build Agentic AI</button><button type="button" data-track-filter="models" aria-pressed="false">Model Engineering</button><button type="button" data-track-filter="gpu" aria-pressed="false">GPU &amp; Inference Engineering</button></div>
+        <p class="meta neutral" id="stage-count" role="status" hidden></p>
+        <p class="mobile-progress progress-box" id="mobile-progress" role="status" hidden></p>
+        <div class="stages block">
+          <details class="stage" id="architecture" data-tracks="use build models gpu" open>
+      <summary>
+        <span class="stage-number">01</span>
+        <span><strong>Whole AI system</strong><small>Follow a request through a model, its tools, and the application around it. · 5 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>User request</b><span aria-hidden="true">→</span><b>Application</b><span aria-hidden="true">→</span><b>Context &amp; tools</b><span aria-hidden="true">→</span><b>Model runtime</b><span aria-hidden="true">→</span><b>Output &amp; evaluation</b></div>
+        <section class="lesson" id="architecture-lesson-1"><h3>What the model does</h3><p>A language model assigns probabilities to possible next tokens. A runtime converts input text to token IDs, runs the model and samples an output token repeatedly. Model weights encode learned patterns. Messages, retrieved documents, and tool results are input for a particular request.</p></section><section class="lesson" id="architecture-lesson-2"><h3>What the application does</h3><p>The application assembles the request, manages state, and decides which actions are available. For a handbook assistant, a model can draft an answer, while the application retrieves documents and checks that any cited page was actually provided. A validator can reject an answer or request clarification.</p></section><section class="lesson" id="architecture-lesson-3"><h3>Where the system can fail</h3><p>An answer can be bad because search missed a relevant passage, because the passage was outdated, or because generation misread it. Instrument the boundaries between retrieval, generation, and validation so each failure can be traced to the right component. Track user-visible quality alongside cost and latency.</p></section>
+        <section class="callout example" id="architecture-example">
+          <h4>One request through the system</h4><p>An employee asks, “Can I carry leave into next year?” Search returns two policy passages, the runtime receives both and generates a response, and the application verifies the linked page IDs. An outdated answer can come from the index, a missing effective date in the passage, or a generation error. Seeing which passages reached the model makes those explanations distinguishable.</p>
+        </section>
+        <details class="self-check">
+          <summary>The assistant never saw the policy it should have cited. Which component should you inspect first?</summary>
+          <p>Inspect retrieval and context assembly. A generation change by itself cannot restore a document that was never included.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 1 navigation"><a href="#inference">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="inference" data-tracks="use build models gpu">
+      <summary>
+        <span class="stage-number">02</span>
+        <span><strong>Python, APIs &amp; local inference</strong><small>Understand messages, token limits, streaming, and structured outputs. · 6 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Messages</b><span aria-hidden="true">→</span><b>Tokenizer</b><span aria-hidden="true">→</span><b>Inference runtime</b><span aria-hidden="true">→</span><b>Output parser</b></div>
+        <section class="lesson" id="inference-lesson-1"><h3>Local and hosted execution</h3><p>With a local runtime, the model runs on your own CPU or accelerator and you control the artifact and runtime. A hosted service abstracts most of that machinery behind an API. Both still have resource limits. A predictable integration records the model identifier, timeout, and configured output limit.</p></section><section class="lesson" id="inference-lesson-2"><h3>Tokens and streaming</h3><p>Tokenizers split text into model-specific units, so a word count gives only a rough size. Input tokens include instructions and conversation history. A streaming client receives output in pieces and can display progress while generation continues. Total elapsed time includes the initial wait and the remaining generation time.</p></section><section class="lesson" id="inference-lesson-3"><h3>Validate structured output</h3><p>Give structured fields stable names and check types, values, and required fields at the application boundary. A syntactically valid response can still contain an incorrect quantity or an ID the application has never seen. Treat timeouts, parse failures, and explicit refusals as different outcomes.</p></section>
+        <section class="callout example" id="inference-example">
+          <h4>A response contract</h4><p>A handbook response might have three fields: answer, status, and source_ids. Require status to be answered or unsupported. An answered response needs at least one source ID that appeared in the request, while unsupported can return an empty list. Validate these conditions before rendering links.</p>
+        </section>
+        <details class="self-check">
+          <summary>A response parses as JSON, but it contains an unknown handbook page ID. What check is missing?</summary>
+          <p>A semantic check against the allowed document IDs. Successful JSON parsing establishes syntax only.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> · <a href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured outputs</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 2 navigation"><a href="#architecture">← Previous stage</a><a href="#data-evaluation">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="data-evaluation" data-tracks="use build models gpu">
+      <summary>
+        <span class="stage-number">03</span>
+        <span><strong>Data &amp; evaluation</strong><small>Build a baseline and measure the failures you actually care about. · 7 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Task definition</b><span aria-hidden="true">→</span><b>Versioned examples</b><span aria-hidden="true">→</span><b>Baseline</b><span aria-hidden="true">→</span><b>Held-out comparison</b></div>
+        <section class="lesson" id="data-evaluation-lesson-1"><h3>Define the test before tuning</h3><p>Write down the user task and its observable success criteria. A handbook answer might need a correct claim, a supporting citation, and a clear statement when a policy is absent. Include examples for each criterion so reviewers apply the same rubric.</p></section><section class="lesson" id="data-evaluation-lesson-2"><h3>Control the data</h3><p>Track sources, permissions, and versions. Separate examples used to develop the system from the final held-out set. Keep related items together when splitting. Near-duplicate tickets across splits can make performance look higher than it will be on new work.</p></section><section class="lesson" id="data-evaluation-lesson-3"><h3>Measure and diagnose</h3><p>Start with a simple baseline. Test deterministic requirements such as valid IDs with code, and score subjective requirements with a written rubric. Report per-category results and representative failures along with averages. Compare versions using the same inputs and settings.</p></section>
+        <section class="callout example" id="data-evaluation-example">
+          <h4>An evaluation that separates failures</h4><p>Take 40 questions drawn from the actual support workload. Mark the relevant page for answerable questions and deliberately include questions the handbook cannot answer. Report citation validity and grounded answers on the answerable subset, and appropriate abstention on the unanswerable subset. Each number answers a different question about how the assistant behaves.</p>
+        </section>
+        <details class="self-check">
+          <summary>You revise the prompt every time you see a failure in the test set. What has changed?</summary>
+          <p>That set has become development data. Use a separate untouched set for the final estimate.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 3 navigation"><a href="#inference">← Previous stage</a><a href="#prompting">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="prompting" data-tracks="use build">
+      <summary>
+        <span class="stage-number">04</span>
+        <span><strong>Prompt engineering</strong><small>Turn a task into clear instructions and measurable output requirements. · 5 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Task</b><span aria-hidden="true">→</span><b>Constraints &amp; examples</b><span aria-hidden="true">→</span><b>Output contract</b><span aria-hidden="true">→</span><b>Evaluation</b></div>
+        <section class="lesson" id="prompting-lesson-1"><h3>Specify the task and audience</h3><p>State the job, the intended reader, and which input to use. For example, ask for a two-sentence answer for a new employee based on the provided handbook passages. Say what the response should do when evidence is missing.</p></section><section class="lesson" id="prompting-lesson-2"><h3>Use examples to remove ambiguity</h3><p>A representative example shows the level of detail and format you expect. Include a difficult case, such as a question whose answer is absent. Keep examples consistent with the written requirements and separate them clearly from the material to analyze.</p></section><section class="lesson" id="prompting-lesson-3"><h3>Change one variable</h3><p>Save a reference prompt and its settings. Compare it with a revision on the same set of questions. If you also switch models and temperature, the experiment no longer identifies which change affected the result.</p></section>
+        <section class="callout example" id="prompting-example">
+          <h4>A prompt with a checkable result</h4><p>“Answer the employee&#x27;s question using the passages below. In two sentences or fewer, state the policy and cite the source ID for each factual claim. If the passages do not specify a rule, say that the provided handbook does not answer the question.” The response is now checkable for concision, evidence, and abstention.</p>
+        </section>
+        <details class="self-check">
+          <summary>The JSON format improves, but factual accuracy drops. How should you report this?</summary>
+          <p>Report the two metrics separately and inspect the errors. Better formatting and better accuracy are different outcomes.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 4 navigation"><a href="#data-evaluation">← Previous stage</a><a href="#context">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="context" data-tracks="use build">
+      <summary>
+        <span class="stage-number">05</span>
+        <span><strong>Context engineering</strong><small>Choose what the system sees and how that context changes over time. · 6 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Instructions</b><span aria-hidden="true">→</span><b>Task facts</b><span aria-hidden="true">→</span><b>Selected evidence</b><span aria-hidden="true">→</span><b>Current request</b></div>
+        <section class="lesson" id="context-lesson-1"><h3>Assemble the right context</h3><p>Context engineering covers the instructions, files, retrieved passages, state, and history sent to a model. A good workspace brief points to the exact behavior and tests involved. A good application retrieves passages from the correct version of a handbook.</p></section><section class="lesson" id="context-lesson-2"><h3>Manage limited space</h3><p>Longer inputs increase the work the runtime must do. Prioritize instructions, evidence, and the latest decisions. Keep durable facts in a versioned source and use summaries for transient discussion. Preserve source identifiers so a summary can be checked.</p></section><section class="lesson" id="context-lesson-3"><h3>Separate instructions from data</h3><p>Retrieved files are evidence. The application still controls permissions and tool availability even when text in a file resembles an instruction. Before expanding context, identify which missing fact or behavior the change is meant to fix.</p></section>
+        <section class="callout example" id="context-example">
+          <h4>What to include in a coding request</h4><p>For a sorting bug, provide the sort function, its caller, the failing input, and the existing ordering rule. Adding the whole build log may use context space without resolving the ambiguity. If ties should keep original order, state that explicitly and keep the tie example even if you need to shorten the rest.</p>
+        </section>
+        <details class="self-check">
+          <summary>A shorter context improves latency but loses the correct policy in some cases. What should you measure?</summary>
+          <p>Measure how often retrieval and context assembly include supporting evidence, alongside answer accuracy and latency.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://code.claude.com/docs/en/context-window">Claude Code context window</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a> · <a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 5 navigation"><a href="#prompting">← Previous stage</a><a href="#coding-agents">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="coding-agents" data-tracks="use">
+      <summary>
+        <span class="stage-number">06</span>
+        <span><strong>Coding agents</strong><small>Use Codex and Claude Code with a reviewable development workflow. · 8 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Issue &amp; acceptance criteria</b><span aria-hidden="true">→</span><b>Workspace context</b><span aria-hidden="true">→</span><b>Agent change</b><span aria-hidden="true">→</span><b>Diff &amp; checks</b></div>
+        <section class="lesson" id="coding-agents-lesson-1"><h3>Give the agent a bounded issue</h3><p>Work in a branch and turn the request into acceptance criteria. For a handbook site, a suitable issue is sorting search results consistently when scores tie. Include the relevant files, supported behavior, and test command. Keep unrelated refactors out of the issue.</p></section><section class="lesson" id="coding-agents-lesson-2"><h3>Use Codex or Claude Code</h3><p>Start your chosen tool in the repository. Give it the same issue and ask it to identify relevant files before editing. Provide repository instructions using AGENTS.md for Codex or CLAUDE.md for Claude Code. Consult the current vendor guides for setup and tool permissions.</p></section><section class="lesson" id="coding-agents-lesson-3"><h3>Review the result</h3><p>Read the diff yourself and check it against the acceptance criteria. Run the existing tests and exercise the tie case. Keep a record of what you supplied, what changed, and which checks you ran. An agent&#x27;s summary can help you find changes, but the diff and test output are the evidence.</p></section>
+        <section class="callout example" id="coding-agents-example">
+          <h4>A reviewable issue</h4><p>“When two handbook search results share a score, preserve their original order. Keep the public function signature. Add or update a test with two equal scores and a third distinct score.” Review whether the diff tests the tie, still sorts distinct scores, and avoids changing unrelated files.</p>
+        </section>
+        <details class="self-check">
+          <summary>The agent reports that all tests pass, but there is no command output. What do you verify?</summary>
+          <p>Run the relevant checks yourself and inspect their exit status and coverage of the requested behavior.</p>
+        </details>
+        <p><a href="tool-guides.html">Open the coding agent guides →</a></p>
+        <p><strong>Further reading</strong> · <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Repository instructions with AGENTS.md</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a> · <a href="https://code.claude.com/docs/en/memory">Claude Code instructions and memories</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 6 navigation"><a href="#context">← Previous stage</a><a href="#pretraining">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="pretraining" data-tracks="models">
+      <summary>
+        <span class="stage-number">07</span>
+        <span><strong>LLMs &amp; pretraining</strong><small>See how token sequences, attention, and training loss fit together. · 8 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Corpus</b><span aria-hidden="true">→</span><b>Tokenizer</b><span aria-hidden="true">→</span><b>Next-token targets</b><span aria-hidden="true">→</span><b>Optimization</b><span aria-hidden="true">→</span><b>Checkpoint</b></div>
+        <section class="lesson" id="pretraining-lesson-1"><h3>Learn from shifted sequences</h3><p>In next-token training, inputs and targets are offset by one position. If the sequence is &#x27;the door opens&#x27;, earlier tokens are used to predict &#x27;door&#x27; and then &#x27;opens&#x27;. Cross-entropy penalizes low probability assigned to the observed next token.</p></section><section class="lesson" id="pretraining-lesson-2"><h3>Attention and model capacity</h3><p>Causal attention lets a position use information from earlier positions. Layers transform those representations before the model produces next-token scores. A bigram baseline uses only the last token and illustrates the same prediction target with far less capacity.</p></section><section class="lesson" id="pretraining-lesson-3"><h3>Watch training and validation together</h3><p>An optimizer changes weights to reduce training loss. Validation loss gives a separate view of generalization to held-out sequences. Record the data split, tokenizer, learning rate, checkpoint, and random seed when interpreting a learning curve.</p></section>
+        <section class="callout example" id="pretraining-example">
+          <h4>Why the loss changes</h4><p>On a particular training token, raising the model&#x27;s assigned probability for the observed answer from 0.1 to 0.5 reduces its cross-entropy contribution from about 2.30 to 0.69 nats. The reported training loss averages contributions over many tokens, so a lower average is compatible with mistakes on individual examples.</p>
+        </section>
+        <details class="self-check">
+          <summary>Training loss falls while validation loss rises. What is a plausible explanation?</summary>
+          <p>The system may be overfitting. Check that the split is sound, then compare earlier checkpoints or adjust capacity or regularization.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · <a href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course</a> · <a href="https://docs.pytorch.org/tutorials/">PyTorch tutorials</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 7 navigation"><a href="#coding-agents">← Previous stage</a><a href="#fine-tuning">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="fine-tuning" data-tracks="models">
+      <summary>
+        <span class="stage-number">08</span>
+        <span><strong>Fine-tuning</strong><small>Adapt a pretrained model while checking what it gains and loses. · 7 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Base model</b><span aria-hidden="true">→</span><b>Task examples</b><span aria-hidden="true">→</span><b>Adapter training</b><span aria-hidden="true">→</span><b>Held-out comparison</b></div>
+        <section class="lesson" id="fine-tuning-lesson-1"><h3>Choose an adaptation target</h3><p>Fine-tuning optimizes a model on additional examples. It can teach a repeated format or task behavior when examples represent the intended workload. Retrieval is useful when the main need is fresh, attributable evidence. Define the desired behavior and compare it with a prompt-only baseline.</p></section><section class="lesson" id="fine-tuning-lesson-2"><h3>Understand low-rank adapters</h3><p>LoRA represents an update to a weight matrix as a product of two smaller matrices. In common adapter training, the base weights stay fixed and the smaller matrices are trained. Rank affects adapter capacity and parameter count. Memory still depends on the loaded base model, activations, and optimizer state.</p></section><section class="lesson" id="fine-tuning-lesson-3"><h3>Check for regressions</h3><p>Compare the base model and adapter with identical prompts and generation settings. Include general examples the adapter should leave intact as well as examples of the target task. Track dataset versions and model identifiers so later experiments can reuse the comparison.</p></section>
+        <section class="callout example" id="fine-tuning-example">
+          <h4>Count the adapter weights</h4><p>A square 1,024 by 1,024 matrix has 1,048,576 entries. A rank-8 update can be factored into matrices of size 1,024 by 8 and 8 by 1,024, with 16,384 trainable entries in total. This count describes one matrix update and leaves the original matrix loaded.</p>
+        </section>
+        <details class="self-check">
+          <summary>Your adapter improves the intended answer format but worsens unrelated tasks. What belongs in the report?</summary>
+          <p>Show both results and explain which workload the adapter is suitable for. Report the split, baseline, and evaluation settings.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/2106.09685">LoRA</a> · <a href="https://huggingface.co/docs/peft/index">PEFT documentation</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 8 navigation"><a href="#pretraining">← Previous stage</a><a href="#gpus">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="gpus" data-tracks="gpu models">
+      <summary>
+        <span class="stage-number">09</span>
+        <span><strong>GPUs &amp; CUDA</strong><small>Understand parallel execution, memory budgets, and inference performance. · 8 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>CPU request</b><span aria-hidden="true">→</span><b>GPU memory</b><span aria-hidden="true">→</span><b>Prefill</b><span aria-hidden="true">→</span><b>Decode</b><span aria-hidden="true">→</span><b>Measured response</b></div>
+        <section class="lesson" id="gpus-lesson-1"><h3>Know what occupies memory</h3><p>Model weights, runtime buffers, and cached attention keys and values all consume memory during inference. A first estimate for weights is parameter count multiplied by bytes per parameter, such as about 14 GB in decimal units for 7 billion FP16 parameters. That estimate excludes the cache, runtime overhead, and extra processes.</p></section><section class="lesson" id="gpus-lesson-2"><h3>Separate prefill and decode</h3><p>Prefill processes the prompt and prepares state needed for generation. Decode advances one output token per active sequence per step. Batching can increase total output throughput while a busier queue increases individual wait time. Compare time to first token, output throughput, and measured peak memory separately.</p></section><section class="lesson" id="gpus-lesson-3"><h3>Read a recorded benchmark</h3><p>In the linked RTX 5080 Laptop GPU run, concurrency rose from 1 to 8. Reported output throughput rose from 115.4 to 749.7 tokens per second, while p99 time to first token rose from 111.5 to 313.3 milliseconds. Inspect the model and workload before applying those numbers elsewhere. The published table does not supply peak memory, so a memory conclusion needs another measurement.</p></section>
+        <section class="callout example" id="gpus-example">
+          <h4>Make the latency-metric choice explicit</h4><p>An interactive assistant with a p99 first-token target of 1,000 ms should compare every reported p99 with that threshold before ranking throughput. Concurrency 32 meets the target in the recorded run at 996.2 ms, but its margin is only 3.8 ms. A rollout decision would need repeated runs and a memory measurement.</p>
+        </section>
+        <details class="self-check">
+          <summary>Why might you reject a configuration with the best token throughput?</summary>
+          <p>It can exceed a tail-latency target or a memory budget. Optimize throughput within the constraints that the service actually has.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Recorded vLLM concurrency benchmark</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 9 navigation"><a href="#fine-tuning">← Previous stage</a><a href="#quantization">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="quantization" data-tracks="models gpu">
+      <summary>
+        <span class="stage-number">10</span>
+        <span><strong>Quantization &amp; inference</strong><small>Compare model representations under matched conditions. · 6 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Original weights</b><span aria-hidden="true">→</span><b>Quantized weights</b><span aria-hidden="true">→</span><b>Same workload</b><span aria-hidden="true">→</span><b>Quality &amp; performance</b></div>
+        <section class="lesson" id="quantization-lesson-1"><h3>What lower precision changes</h3><p>Quantization represents weights or other tensors using fewer bits. A group of values may share a scale used to map between integers and approximate real values. The amount of error depends on the representation and tensor values. Storage savings include metadata overhead and can differ from theoretical ratios.</p></section><section class="lesson" id="quantization-lesson-2"><h3>Runtime support determines speed</h3><p>A smaller weight representation often reduces memory traffic. Actual latency depends on the hardware, supported kernels, conversion overhead, and workload. Keep model version and runtime fixed where possible, and distinguish weight-only quantization from changes to activations or the attention cache.</p></section><section class="lesson" id="quantization-lesson-3"><h3>Test before choosing a variant</h3><p>Hold prompts, context length, generation settings, and output limits steady. Compare artifact size, loaded memory, time to first token, token throughput, and task quality. A quantized file that fits locally may be useful even when its throughput gain is small.</p></section>
+        <section class="callout example" id="quantization-example">
+          <h4>Estimate file size before measuring runtime</h4><p>One billion weights need about 2 GB at 16 bits per weight and 0.5 GB at 4 bits per weight, using decimal units and ignoring scales and metadata. Compare that estimate with the artifact on disk. Then measure resident memory and latency separately because the serving process holds more than its weights.</p>
+        </section>
+        <details class="self-check">
+          <summary>Why can a smaller model file still generate more slowly?</summary>
+          <p>The runtime may spend extra time unpacking or converting weights, or the hardware may lack an efficient kernel for that representation.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> · <a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/">CUDA C++ Best Practices Guide</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 10 navigation"><a href="#gpus">← Previous stage</a><a href="#rag">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="rag" data-tracks="build">
+      <summary>
+        <span class="stage-number">11</span>
+        <span><strong>Search &amp; RAG</strong><small>Retrieve supporting material and connect it to the answer. · 7 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Documents</b><span aria-hidden="true">→</span><b>Chunks &amp; index</b><span aria-hidden="true">→</span><b>Retrieve</b><span aria-hidden="true">→</span><b>Generate</b><span aria-hidden="true">→</span><b>Validate citations</b></div>
+        <section class="lesson" id="rag-lesson-1"><h3>Index the source material</h3><p>Chunking determines how much context appears with a search hit. Keep heading, document ID, version, and permissions with each chunk. Start with keyword search to establish a baseline, then test vector or hybrid retrieval against questions with known evidence.</p></section><section class="lesson" id="rag-lesson-2"><h3>Generate from the result</h3><p>Pass a small group of relevant passages with stable IDs. Ask the model to cite the passages it relies on, and check that all returned citations refer to the supplied evidence. When nothing relevant is retrieved, allow the system to state that the answer is unknown.</p></section><section class="lesson" id="rag-lesson-3"><h3>Evaluate retrieval and answers separately</h3><p>Retrieval recall checks whether supporting material made it into the candidates. Answer evaluation checks the final claim and its grounding. If evidence is present but misunderstood, changing the index may have little effect. Review failures at both boundaries.</p></section>
+        <section class="callout example" id="rag-example">
+          <h4>Two scores for the same question</h4><p>Suppose the known evidence is page H-17. Your three retrieved chunks include H-17, but the model cites H-05 for an unsupported claim. Retrieval found the right evidence, while answer grounding failed. Both results belong in the evaluation.</p>
+        </section>
+        <details class="self-check">
+          <summary>The correct passage is retrieved, but the answer claims the opposite. Where do you focus first?</summary>
+          <p>Inspect context assembly and generation. Verify that the passage reached the model and was paired with its correct source identifier.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://arxiv.org/abs/2005.11401">Retrieval-augmented generation</a> · <a href="https://huggingface.co/docs/datasets/index">Hugging Face Datasets</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 11 navigation"><a href="#quantization">← Previous stage</a><a href="#agents">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="agents" data-tracks="build">
+      <summary>
+        <span class="stage-number">12</span>
+        <span><strong>Workflows &amp; agentic AI</strong><small>Decide when a model should choose the next action. · 8 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Goal</b><span aria-hidden="true">→</span><b>Choose allowed tool</b><span aria-hidden="true">→</span><b>Validate &amp; execute</b><span aria-hidden="true">→</span><b>Observe</b><span aria-hidden="true">→</span><b>Stop or return</b></div>
+        <section class="lesson" id="agents-lesson-1"><h3>Start with a fixed workflow</h3><p>A handbook assistant can always retrieve, draft, and check citations in that order. This baseline is easy to inspect and measure. A bounded agent can add value when it must choose between several read-only sources or ask for missing details based on the result.</p></section><section class="lesson" id="agents-lesson-2"><h3>Define the tool boundary</h3><p>Give each tool a typed input and a small set of capabilities. Validate arguments and enforce permissions in code. Store tool results and decisions needed to reproduce a run. Ask for explicit approval before a workflow commits external side effects.</p></section><section class="lesson" id="agents-lesson-3"><h3>Stop and measure</h3><p>Set an iteration limit, a wall-clock budget, and a clear completion condition. Handle unavailable tools and empty results explicitly. Compare the agent and baseline with the same cases. Measure quality, tool calls, time, and how each recovers from failure.</p></section>
+        <section class="callout example" id="agents-example">
+          <h4>Give the agent two clear ways to finish</h4><p>A handbook router can call search_policy or lookup_glossary. It finishes with an answer and valid citations when it finds evidence, or returns a clarification when evidence is insufficient. A three-call budget prevents repeated retries from turning one unanswered question into an open-ended task.</p>
+        </section>
+        <details class="self-check">
+          <summary>An agent repeatedly queries the same source with the same input. What controls should end the loop?</summary>
+          <p>Use a step or time budget plus a stop condition for repeated actions or lack of progress. Record the reason when returning to the user.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 12 navigation"><a href="#rag">← Previous stage</a><a href="#frameworks">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="frameworks" data-tracks="use build">
+      <summary>
+        <span class="stage-number">13</span>
+        <span><strong>Tools &amp; frameworks</strong><small>Understand the roles of model APIs, orchestration, and MCP. · 6 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Application state</b><span aria-hidden="true">→</span><b>Orchestrator</b><span aria-hidden="true">→</span><b>Model adapter</b><span aria-hidden="true">→</span><b>Tool connector</b></div>
+        <section class="lesson" id="frameworks-lesson-1"><h3>Identify the layer you need</h3><p>A model SDK sends requests and returns model outputs. An orchestration framework can manage steps, state, persistence, or pauses for approval. MCP standardizes how applications discover and call compatible capabilities. Application code still owns task rules and permissions.</p></section><section class="lesson" id="frameworks-lesson-2"><h3>Compare implementations at the same boundary</h3><p>Use a retrieval-and-answer workflow with one read-only tool. In plain Python, every data transition is explicit. In a graph framework, represent retrieval, generation, and validation as named nodes with state between them. Compare what you gain in testability and recovery against the extra dependency.</p></section><section class="lesson" id="frameworks-lesson-3"><h3>Keep vendor features replaceable</h3><p>Document the model version, package version, and expected tool schema in the integration notes. Keep a plain data contract for the parts you own. Version-specific setup belongs with the vendor guide rather than the core concept lesson.</p></section>
+        <section class="callout example" id="frameworks-example">
+          <h4>Use the same tool contract in both versions</h4><p>Define search_policy with a query string and a bounded result count. Return document IDs and text. A direct Python implementation can import the function, and an MCP integration can expose an equivalent tool to a client. Keep the evaluation and allowed document set fixed while comparing them.</p>
+        </section>
+        <details class="self-check">
+          <summary>Does adding MCP decide whether the application should approve an action?</summary>
+          <p>No. MCP connects the application to a capability. The application enforces approval, access, and task rules.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://docs.langchain.com/oss/python/langgraph/overview">LangGraph overview</a> · <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol</a> · <a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a> · <a href="https://code.claude.com/docs/en/quickstart">Claude Code quickstart</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 13 navigation"><a href="#agents">← Previous stage</a><a href="#reliability">Next stage →</a></nav>
+        </div>
+      </div>
+    </details><details class="stage" id="reliability" data-tracks="build gpu">
+      <summary>
+        <span class="stage-number">14</span>
+        <span><strong>Deployment &amp; reliability</strong><small>Operate an AI service with tests, observability, and a rollback path. · 8 min read</small></span>
+      </summary>
+      <div class="stage-body">
+        <div class="stage-flow" role="group" aria-label="Concept sequence"><b>Version artifacts</b><span aria-hidden="true">→</span><b>Evaluate</b><span aria-hidden="true">→</span><b>Release</b><span aria-hidden="true">→</span><b>Observe</b><span aria-hidden="true">→</span><b>Rollback if needed</b></div>
+        <section class="lesson" id="reliability-lesson-1"><h3>Release a versioned system</h3><p>Version the prompt, model, retrieval index, and application together so a working baseline can be reconstructed. Put timeouts at external boundaries and describe the response for unavailable dependencies. Exercise errors such as a timed-out model and absent evidence before exposing the service.</p></section><section class="lesson" id="reliability-lesson-2"><h3>Monitor the user outcome</h3><p>Track errors, model and retrieval latency, token usage, tool calls, and quality on sampled responses. Separate server timing from client-visible time to first token. Capture enough metadata to diagnose failures while keeping sensitive request data out of routine logs.</p></section><section class="lesson" id="reliability-lesson-3"><h3>Set a release gate</h3><p>Run held-out evaluations and compare with the current version. When the evidence supports release, start with a small share of requests and monitor signals against a written threshold. Keep the prior artifacts available and document how to restore them.</p></section>
+        <section class="callout example" id="reliability-example">
+          <h4>A release gate with a recovery path</h4><p>Imagine a candidate that improves the held-out answer score but doubles p99 latency under the same test traffic. Keep the prior configuration available, inspect retrieval and model timing separately, and check the agreed latency threshold before increasing exposure.</p>
+        </section>
+        <details class="self-check">
+          <summary>The new release has unchanged average latency but worse p99. What should guide the rollout?</summary>
+          <p>Use the service&#x27;s latency target and investigate which requests got slower. The average can hide a regression for the slowest requests.</p>
+        </details>
+        <p><strong>Further reading</strong> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">Evaluation best practices</a> · <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/">vLLM Benchmark CLI</a> · <a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Rules of Machine Learning</a></p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> Mark stage complete</label>
+          <nav class="actions" aria-label="Stage 14 navigation"><a href="#frameworks">← Previous stage</a><a href="projects.html">Explore projects →</a></nav>
+        </div>
+      </div>
+    </details>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
