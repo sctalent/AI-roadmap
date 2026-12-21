@@ -1,0 +1,19 @@
+{
+  "name": "ai-engineering-roadmap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.browser.json && node .build/build.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json --noEmit",
+    "preview": "http-server -a 127.0.0.1 -p 4173 -c-1 -s"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "http-server": "14.1.1",
+    "typescript": "5.9.3"
+  }
+}
