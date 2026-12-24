@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check your readiness, choose a route, and follow a weekly study routine.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Study Plan | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html" aria-current="page">Learning Path</a><a href="practice.html">Practice</a><a href="projects.html">Projects</a><a href="library.html">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<nav class="subnav" aria-label="Curriculum"><a href="learning.html">Learning Path</a><a href="specializations.html">Specializations</a><a href="study-plan.html" aria-current="page">Study Plan</a></nav>
+    <div class="page-top">
+      <h1>Study Plan</h1>
+      <p>Check that you are ready, choose a route, and follow the same short routine every week.</p>
+    </div>
+    <section class="callout" id="ready" aria-labelledby="ready-title">
+      <h2 class="small-title" id="ready-title">Are you ready to start?</h2>
+      <p>You should be able to do these four things without help. If one is hard, spend a few days on the linked chapters first.</p>
+      <ul class="plain-list"><li>Write a Python function that loops over a list of dictionaries and returns a new dictionary. If not: <a href="https://docs.python.org/3/tutorial/">Python tutorial, chapters 3 to 5</a>.</li><li>Read a Python traceback and find the line that failed. If not: <a href="https://docs.python.org/3/tutorial/errors.html">Python tutorial, chapter 8</a>.</li><li>Move between folders and run a script in a terminal. If not: <a href="https://missing.csail.mit.edu/">The Missing Semester, MIT</a>.</li><li>Clone a repository, make a branch, commit, and read a diff. If not: <a href="https://git-scm.com/book/en/v2">Pro Git, chapters 1 to 3</a>.</li></ul>
+    </section>
+    <section class="block" id="routine" aria-labelledby="routine-title">
+      <h2 class="section-title" id="routine-title">How to study a stage</h2>
+      <ol class="plain-list"><li><strong>Predict.</strong> Read the outcomes and the self-check questions first. Write down your best answers, even if you are guessing.</li><li><strong>Read.</strong> Work through the lessons and the example. Stop after each lesson and say the main point without looking.</li><li><strong>Build.</strong> Do the lab before you open the solution. If you are stuck for 20 minutes, read only the first lines of the solution, close it, and continue.</li><li><strong>Explain.</strong> Solve the exercises on paper. Then explain the stage in five sentences to someone else or in your study log.</li><li><strong>Return.</strong> Come back to the review cards on later days. Mark a stage complete when its lab passes and you can answer its questions from memory.</li></ol>
+      <p>The routine relies on self-testing and on spreading study over time. A <a href="https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html">review of ten study techniques</a> rated those two highest and rereading among the lowest.</p>
+      <p class="actions"><a href="practice.html">Open the labs →</a><a href="review.html">Open the review cards →</a></p>
+    </section>
+    <section class="block" id="weeks" aria-labelledby="weeks-title">
+      <h2 class="section-title" id="weeks-title">Weekly plan</h2>
+      <p>The plan covers one stage a week at about four to six hours: one session to read, one for the lab, one for exercises and further reading, and ten minutes of review cards on most days. Go slower whenever a lab does not pass yet.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="weeks-title"><table>
+        <thead><tr><th scope="col">Week</th><th scope="col">Use AI Agents</th><th scope="col">Build Agentic AI</th><th scope="col">Model Engineering</th><th scope="col">GPU &amp; Inference Engineering</th></tr></thead>
+        <tbody><tr><th scope="row">1</th><td colspan="4"><a href="learning.html#architecture">01 · Whole AI system</a></td></tr><tr><th scope="row">2</th><td colspan="4"><a href="learning.html#inference">02 · Python, APIs &amp; local inference</a></td></tr><tr><th scope="row">3</th><td colspan="4"><a href="learning.html#data-evaluation">03 · Data &amp; evaluation</a></td></tr><tr><th scope="row">4</th><td><a href="learning.html#prompting">04 · Prompt engineering</a></td><td><a href="learning.html#prompting">04 · Prompt engineering</a></td><td><a href="learning.html#foundations">07 · Math &amp; neural network basics</a></td><td><a href="learning.html#foundations">07 · Math &amp; neural network basics</a></td></tr><tr><th scope="row">5</th><td><a href="learning.html#context">05 · Context engineering</a></td><td><a href="learning.html#context">05 · Context engineering</a></td><td><a href="learning.html#pretraining">08 · LLMs &amp; pretraining</a></td><td><a href="learning.html#gpus">10 · GPUs &amp; CUDA</a></td></tr><tr><th scope="row">6</th><td><a href="learning.html#coding-agents">06 · Coding agents</a></td><td><a href="learning.html#rag">12 · Search &amp; RAG</a></td><td><a href="learning.html#fine-tuning">09 · Fine-tuning</a></td><td><a href="learning.html#quantization">11 · Quantization &amp; inference</a></td></tr><tr><th scope="row">7</th><td><a href="learning.html#frameworks">14 · Tools &amp; frameworks</a></td><td><a href="learning.html#agents">13 · Workflows &amp; agentic AI</a></td><td><a href="learning.html#gpus">10 · GPUs &amp; CUDA</a></td><td><a href="learning.html#reliability">16 · Deployment &amp; reliability</a></td></tr><tr><th scope="row">8</th><td><a href="learning.html#security">15 · Security &amp; safety</a></td><td><a href="learning.html#frameworks">14 · Tools &amp; frameworks</a></td><td><a href="learning.html#quantization">11 · Quantization &amp; inference</a></td><td><a href="projects.html#gpu-profile">Start the project</a></td></tr><tr><th scope="row">9</th><td><a href="projects.html#agent-use">Start the project</a></td><td><a href="learning.html#security">15 · Security &amp; safety</a></td><td><a href="projects.html#model-comparison">Start the project</a></td><td>Project</td></tr><tr><th scope="row">10</th><td>Project</td><td><a href="learning.html#reliability">16 · Deployment &amp; reliability</a></td><td>Project</td><td>Project</td></tr>
+          <tr><th scope="row">11–12</th><td colspan="4">Finish your project and score it with the <a href="projects.html#rubric">rubric</a></td></tr>
+          <tr><th scope="row">After that</th><td colspan="4">Start a second route, or the <a href="projects.html#capstone">research capstone</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="block" id="log" aria-labelledby="log-title">
+      <h2 class="section-title" id="log-title">Study log</h2>
+      <p>Copy this into a file each week. Writing down what you got wrong shows you what to review.</p>
+      <pre data-copy="Copy template" tabindex="0"><code># Week __ · Stage __
+
+What I expected before reading:
+
+What I built, and the result of the checks:
+
+One thing I got wrong, and why:
+
+Explain the stage in five sentences:
+
+Question to answer next week:</code></pre>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
