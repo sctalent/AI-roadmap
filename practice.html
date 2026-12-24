@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice every stage with a small Python lab and automatic checks.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Labs | AI Engineering Roadmap</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Engineering Roadmap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="practice.html" aria-current="page">Practice</a><a href="projects.html">Projects</a><a href="library.html">Library</a></nav>
+    </div>
+  </header>
+  <main class="page wrap" id="main">
+<nav class="subnav" aria-label="Practice pages"><a href="practice.html" aria-current="page">Labs</a><a href="review.html">Review Cards</a><a href="glossary.html">Glossary</a></nav>
+    <div class="page-top">
+      <h1>Labs</h1>
+      <p>Build a small working version of the main idea in every stage. Automatic checks tell you what is still missing.</p>
+    </div>
+    <section class="callout" aria-labelledby="setup-title">
+      <h2 class="small-title" id="setup-title">Set up once</h2>
+      <p>You need Git and Python 3.10 or later. The labs use only the standard library, so there is nothing to install and no API key or GPU is needed.</p>
+      <pre data-copy="Copy commands" tabindex="0"><code>git clone https://github.com/sctalent/AI-roadmap.git
+cd AI-roadmap
+python3 labs/check.py</code></pre>
+      <p>The last command lists all labs and shows how many checks pass. A check reports PASS, FAIL with the expected and actual value, or TODO for a function you have not written yet. On Windows, use <code>py</code> instead of <code>python3</code>.</p>
+    </section>
+    <div class="progress-box lab-progress" hidden>
+      <progress id="lab-progress" max="16" value="0" aria-label="Labs finished"></progress>
+      <span id="lab-progress-text" role="status"></span>
+    </div>
+    <section class="project-list block" aria-label="Labs"><article class="card lab-card" id="lab-architecture" data-lab="architecture">
+        <p class="meta">Lab 01 · about 30 minutes</p>
+        <h3>Trace a request and find the failure</h3>
+        <p>Run a small pipeline, record what each step did, and write a function that names the first component that broke.</p>
+        <p>Edit <code>labs/architecture.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py architecture</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 01: trace one request through an AI system and name the part that failed.
+
+A passage is {&quot;id&quot;: str, &quot;text&quot;: str}.
+A trace is {&quot;question&quot;, &quot;retrieved&quot;, &quot;in_context&quot;, &quot;answer&quot;, &quot;cited&quot;, &quot;accepted&quot;}.
+&quot;retrieved&quot;, &quot;in_context&quot; and &quot;cited&quot; are lists of passage IDs.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py architecture
+&quot;&quot;&quot;
+
+
+def run_pipeline(question, search, generate, max_passages):
+    &quot;&quot;&quot;Run search, context assembly, generation and validation. Return a trace.
+
+    search(question) returns a ranked list of passages.
+    generate(question, passages) returns {&quot;answer&quot;: str, &quot;cited&quot;: [ids]}.
+    Send only the first max_passages passages to generate.
+    Accept the answer only if it cites something and every cited ID was in the context.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def diagnose(trace, expected):
+    &quot;&quot;&quot;Return the first component that failed, or &quot;ok&quot;.
+
+    expected is {&quot;source_id&quot;: str, &quot;fact&quot;: str}. Check in pipeline order:
+      &quot;retrieval&quot;   the expected source was not retrieved
+      &quot;context&quot;     it was retrieved but not sent to the model
+      &quot;generation&quot;  the answer lacks the fact (ignore case) or does not cite the source
+      &quot;validation&quot;  the answer was right but was not accepted
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def failure_counts(traces, expectations):
+    &quot;&quot;&quot;Return {component: count} for paired traces and expectations. Include &quot;ok&quot;.&quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/architecture.py yourself first.
+
+Lab 01: trace one request through an AI system and name the part that failed.
+
+A passage is {&quot;id&quot;: str, &quot;text&quot;: str}.
+A trace is {&quot;question&quot;, &quot;retrieved&quot;, &quot;in_context&quot;, &quot;answer&quot;, &quot;cited&quot;, &quot;accepted&quot;}.
+&quot;retrieved&quot;, &quot;in_context&quot; and &quot;cited&quot; are lists of passage IDs.
+&quot;&quot;&quot;
+
+
+def run_pipeline(question, search, generate, max_passages):
+    &quot;&quot;&quot;Run search, context assembly, generation and validation. Return a trace.
+
+    search(question) returns a ranked list of passages.
+    generate(question, passages) returns {&quot;answer&quot;: str, &quot;cited&quot;: [ids]}.
+    Send only the first max_passages passages to generate.
+    Accept the answer only if it cites something and every cited ID was in the context.
+    &quot;&quot;&quot;
+    retrieved = search(question)
+    context = retrieved[:max_passages]
+    output = generate(question, context)
+    in_context = [passage[&quot;id&quot;] for passage in context]
+    cited = output[&quot;cited&quot;]
+    return {
+        &quot;question&quot;: question,
+        &quot;retrieved&quot;: [passage[&quot;id&quot;] for passage in retrieved],
+        &quot;in_context&quot;: in_context,
+        &quot;answer&quot;: output[&quot;answer&quot;],
+        &quot;cited&quot;: cited,
+        &quot;accepted&quot;: bool(cited) and all(source in in_context for source in cited),
+    }
+
+
+def diagnose(trace, expected):
+    &quot;&quot;&quot;Return the first component that failed, or &quot;ok&quot;.
+
+    expected is {&quot;source_id&quot;: str, &quot;fact&quot;: str}. Check in pipeline order:
+      &quot;retrieval&quot;   the expected source was not retrieved
+      &quot;context&quot;     it was retrieved but not sent to the model
+      &quot;generation&quot;  the answer lacks the fact (ignore case) or does not cite the source
+      &quot;validation&quot;  the answer was right but was not accepted
+    &quot;&quot;&quot;
+    source = expected[&quot;source_id&quot;]
+    if source not in trace[&quot;retrieved&quot;]:
+        return &quot;retrieval&quot;
+    if source not in trace[&quot;in_context&quot;]:
+        return &quot;context&quot;
+    if expected[&quot;fact&quot;].lower() not in trace[&quot;answer&quot;].lower() or source not in trace[&quot;cited&quot;]:
+        return &quot;generation&quot;
+    if not trace[&quot;accepted&quot;]:
+        return &quot;validation&quot;
+    return &quot;ok&quot;
+
+
+def failure_counts(traces, expectations):
+    &quot;&quot;&quot;Return {component: count} for paired traces and expectations. Include &quot;ok&quot;.&quot;&quot;&quot;
+    counts = {}
+    for trace, expected in zip(traces, expectations, strict=True):
+        component = diagnose(trace, expected)
+        counts[component] = counts.get(component, 0) + 1
+    return counts</code></pre></details>
+        <p><strong>Go further</strong> · Add the time taken by each step to the trace, then report which component is slowest.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#architecture">01 · Whole AI system</a>
+        </div>
+      </article><article class="card lab-card" id="lab-inference" data-lab="inference">
+        <p class="meta">Lab 02 · about 45 minutes</p>
+        <h3>Sample tokens and validate a response</h3>
+        <p>Implement softmax with temperature, top-p filtering, and a validator that tells six kinds of response apart.</p>
+        <p>Edit <code>labs/inference.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py inference</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 02: sample a token and validate a structured response.
+
+Scores and probabilities are dictionaries from token to number.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py inference
+&quot;&quot;&quot;
+
+import json
+import math
+
+
+def softmax(scores, temperature=1.0):
+    &quot;&quot;&quot;Turn scores into probabilities. Raise ValueError if temperature is not positive.
+
+    Subtract the largest score before calling math.exp so large scores do not overflow.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def top_p(probabilities, p):
+    &quot;&quot;&quot;Keep the smallest set of most likely tokens whose total reaches p, then renormalize.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def validate_response(raw, allowed_ids):
+    &quot;&quot;&quot;Classify a model response. Return one of these strings:
+
+      &quot;parse_error&quot;     raw is not valid JSON
+      &quot;schema_error&quot;    not an object with a string &quot;answer&quot;, a &quot;status&quot; of &quot;answered&quot; or
+                        &quot;unsupported&quot;, and a list of strings &quot;source_ids&quot;
+      &quot;unsupported&quot;     status is &quot;unsupported&quot;
+      &quot;missing_source&quot;  status is &quot;answered&quot; but source_ids is empty
+      &quot;unknown_source&quot;  a source ID is not in allowed_ids
+      &quot;answered&quot;        everything is valid
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/inference.py yourself first.
+
+Lab 02: sample a token and validate a structured response.
+
+Scores and probabilities are dictionaries from token to number.
+&quot;&quot;&quot;
+
+import json
+import math
+
+
+def softmax(scores, temperature=1.0):
+    &quot;&quot;&quot;Turn scores into probabilities. Raise ValueError if temperature is not positive.
+
+    Subtract the largest score before calling math.exp so large scores do not overflow.
+    &quot;&quot;&quot;
+    if temperature &lt;= 0:
+        raise ValueError(&quot;temperature must be positive&quot;)
+    largest = max(scores.values())
+    weights = {token: math.exp((score - largest) / temperature) for token, score in scores.items()}
+    total = sum(weights.values())
+    return {token: weight / total for token, weight in weights.items()}
+
+
+def top_p(probabilities, p):
+    &quot;&quot;&quot;Keep the smallest set of most likely tokens whose total reaches p, then renormalize.&quot;&quot;&quot;
+    kept, total = {}, 0.0
+    for token, probability in sorted(probabilities.items(), key=lambda item: -item[1]):
+        kept[token] = probability
+        total += probability
+        if total &gt;= p:
+            break
+    return {token: probability / total for token, probability in kept.items()}
+
+
+def validate_response(raw, allowed_ids):
+    &quot;&quot;&quot;Classify a model response. Return one of these strings:
+
+      &quot;parse_error&quot;     raw is not valid JSON
+      &quot;schema_error&quot;    not an object with a string &quot;answer&quot;, a &quot;status&quot; of &quot;answered&quot; or
+                        &quot;unsupported&quot;, and a list of strings &quot;source_ids&quot;
+      &quot;unsupported&quot;     status is &quot;unsupported&quot;
+      &quot;missing_source&quot;  status is &quot;answered&quot; but source_ids is empty
+      &quot;unknown_source&quot;  a source ID is not in allowed_ids
+      &quot;answered&quot;        everything is valid
+    &quot;&quot;&quot;
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return &quot;parse_error&quot;
+    if not isinstance(data, dict):
+        return &quot;schema_error&quot;
+    sources = data.get(&quot;source_ids&quot;)
+    if (
+        not isinstance(data.get(&quot;answer&quot;), str)
+        or data.get(&quot;status&quot;) not in (&quot;answered&quot;, &quot;unsupported&quot;)
+        or not isinstance(sources, list)
+        or not all(isinstance(source, str) for source in sources)
+    ):
+        return &quot;schema_error&quot;
+    if data[&quot;status&quot;] == &quot;unsupported&quot;:
+        return &quot;unsupported&quot;
+    if not sources:
+        return &quot;missing_source&quot;
+    if any(source not in allowed_ids for source in sources):
+        return &quot;unknown_source&quot;
+    return &quot;answered&quot;</code></pre></details>
+        <p><strong>Go further</strong> · Draw 1,000 tokens at temperatures 0.5, 1 and 2 with random.choices and compare the counts with the probabilities.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#inference">02 · Python, APIs &amp; local inference</a>
+        </div>
+      </article><article class="card lab-card" id="lab-data-evaluation" data-lab="data-evaluation">
+        <p class="meta">Lab 03 · about 45 minutes</p>
+        <h3>Split without leakage and measure uncertainty</h3>
+        <p>Write a group-aware split, a per-category report, and a confidence interval for a success rate.</p>
+        <p>Edit <code>labs/data_evaluation.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py data-evaluation</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 03: split data without leakage and report a score with its uncertainty.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py data-evaluation
+&quot;&quot;&quot;
+
+import math
+import random
+
+
+def group_split(items, test_fraction, seed=0):
+    &quot;&quot;&quot;Split items into (development, test) without breaking up a group.
+
+    Each item has a &quot;group&quot; key, such as the ticket thread it came from.
+    Shuffle the group names with random.Random(seed), then move whole groups into the
+    test set until it holds at least test_fraction of the items.
+    Sort the group names before shuffling so the result does not depend on item order.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def accuracy_by_category(results):
+    &quot;&quot;&quot;Return {category: {&quot;n&quot;: int, &quot;accuracy&quot;: float}}.
+
+    Each result is {&quot;category&quot;: str, &quot;correct&quot;: bool}.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def wilson_interval(correct, n, z=1.96):
+    &quot;&quot;&quot;Return the (low, high) Wilson score interval for correct successes out of n.
+
+    With p = correct / n:
+      center = (p + z^2 / 2n) / (1 + z^2 / n)
+      half   = z * sqrt(p(1 - p) / n + z^2 / 4n^2) / (1 + z^2 / n)
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/data_evaluation.py yourself first.
+
+Lab 03: split data without leakage and report a score with its uncertainty.
+&quot;&quot;&quot;
+
+import math
+import random
+
+
+def group_split(items, test_fraction, seed=0):
+    &quot;&quot;&quot;Split items into (development, test) without breaking up a group.
+
+    Each item has a &quot;group&quot; key, such as the ticket thread it came from.
+    Shuffle the group names with random.Random(seed), then move whole groups into the
+    test set until it holds at least test_fraction of the items.
+    Sort the group names before shuffling so the result does not depend on item order.
+    &quot;&quot;&quot;
+    groups = {}
+    for item in items:
+        groups.setdefault(item[&quot;group&quot;], []).append(item)
+    names = sorted(groups)
+    random.Random(seed).shuffle(names)
+    target = test_fraction * len(items)
+    test_names, size = set(), 0
+    for name in names:
+        if size &gt;= target:
+            break
+        test_names.add(name)
+        size += len(groups[name])
+    development = [item for item in items if item[&quot;group&quot;] not in test_names]
+    test = [item for item in items if item[&quot;group&quot;] in test_names]
+    return development, test
+
+
+def accuracy_by_category(results):
+    &quot;&quot;&quot;Return {category: {&quot;n&quot;: int, &quot;accuracy&quot;: float}}.
+
+    Each result is {&quot;category&quot;: str, &quot;correct&quot;: bool}.
+    &quot;&quot;&quot;
+    totals = {}
+    for result in results:
+        n, correct = totals.get(result[&quot;category&quot;], (0, 0))
+        totals[result[&quot;category&quot;]] = (n + 1, correct + bool(result[&quot;correct&quot;]))
+    return {category: {&quot;n&quot;: n, &quot;accuracy&quot;: correct / n} for category, (n, correct) in totals.items()}
+
+
+def wilson_interval(correct, n, z=1.96):
+    &quot;&quot;&quot;Return the (low, high) Wilson score interval for correct successes out of n.
+
+    With p = correct / n:
+      center = (p + z^2 / 2n) / (1 + z^2 / n)
+      half   = z * sqrt(p(1 - p) / n + z^2 / 4n^2) / (1 + z^2 / n)
+    &quot;&quot;&quot;
+    p = correct / n
+    scale = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / scale
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / scale
+    return center - half, center + half</code></pre></details>
+        <p><strong>Go further</strong> · Label 20 questions from your own work with a partner, count the disagreements, and improve the rubric.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#data-evaluation">03 · Data &amp; evaluation</a>
+        </div>
+      </article><article class="card lab-card" id="lab-prompting" data-lab="prompting">
+        <p class="meta">Lab 04 · about 40 minutes</p>
+        <h3>Build, grade and compare prompts</h3>
+        <p>Assemble a prompt with safe boundaries, grade outputs for length and grounding, and list the cases a new prompt broke.</p>
+        <p>Edit <code>labs/prompting.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py prompting</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 04: build a prompt with a checkable result, grade outputs, compare two prompts.
+
+Citations look like [H-17].
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py prompting
+&quot;&quot;&quot;
+
+import re
+
+ABSTAIN = &quot;The handbook does not answer this question.&quot;
+CITATION = re.compile(r&quot;\[([A-Z]+-\d+)\]&quot;)
+
+
+def count_sentences(text):
+    &quot;&quot;&quot;Count sentences after removing citations. This one is done for you.&quot;&quot;&quot;
+    return len([part for part in re.split(r&quot;[.!?]+(?:\s|$)&quot;, CITATION.sub(&quot;&quot;, text)) if part.strip()])
+
+
+def build_prompt(question, passages):
+    &quot;&quot;&quot;Return a prompt string that contains:
+
+      - an instruction to answer in two sentences or fewer and cite source IDs
+      - the exact ABSTAIN sentence to use when the passages do not answer the question
+      - each passage as &lt;passage id=&quot;H-17&quot;&gt;text&lt;/passage&gt;
+      - the question, after the passages
+    Replace &quot;&lt;&quot; with &quot;&amp;lt;&quot; in passage text so a passage cannot close its own tag.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def grade(output, allowed_ids):
+    &quot;&quot;&quot;Return {&quot;concise&quot;: bool, &quot;grounded&quot;: bool}.
+
+    concise: two sentences or fewer.
+    grounded: the output contains ABSTAIN, or it has a citation and every cited ID is allowed.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def compare(before, after):
+    &quot;&quot;&quot;Compare two runs of the same cases. Each run is {case_id: passed}.
+
+    Return {&quot;improved&quot;: [ids], &quot;regressed&quot;: [ids]} with sorted IDs.
+    Raise ValueError if the runs do not cover the same cases.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/prompting.py yourself first.
+
+Lab 04: build a prompt with a checkable result, grade outputs, compare two prompts.
+
+Citations look like [H-17].
+&quot;&quot;&quot;
+
+import re
+
+ABSTAIN = &quot;The handbook does not answer this question.&quot;
+CITATION = re.compile(r&quot;\[([A-Z]+-\d+)\]&quot;)
+
+
+def count_sentences(text):
+    &quot;&quot;&quot;Count sentences after removing citations. This one is done for you.&quot;&quot;&quot;
+    return len([part for part in re.split(r&quot;[.!?]+(?:\s|$)&quot;, CITATION.sub(&quot;&quot;, text)) if part.strip()])
+
+
+def build_prompt(question, passages):
+    &quot;&quot;&quot;Return a prompt string that contains:
+
+      - an instruction to answer in two sentences or fewer and cite source IDs
+      - the exact ABSTAIN sentence to use when the passages do not answer the question
+      - each passage as &lt;passage id=&quot;H-17&quot;&gt;text&lt;/passage&gt;
+      - the question, after the passages
+    Replace &quot;&lt;&quot; with &quot;&amp;lt;&quot; in passage text so a passage cannot close its own tag.
+    &quot;&quot;&quot;
+    blocks = &quot;\n&quot;.join(
+        &#x27;&lt;passage id=&quot;{}&quot;&gt;{}&lt;/passage&gt;&#x27;.format(passage[&quot;id&quot;], passage[&quot;text&quot;].replace(&quot;&lt;&quot;, &quot;&amp;lt;&quot;))
+        for passage in passages
+    )
+    return (
+        &quot;Answer the employee&#x27;s question using only the passages below. &quot;
+        &quot;Use two sentences or fewer and cite the source ID for each claim, like [H-17]. &quot;
+        f&quot;If the passages do not answer the question, reply exactly: {ABSTAIN}\n\n&quot;
+        f&quot;{blocks}\n\nQuestion: {question}&quot;
+    )
+
+
+def grade(output, allowed_ids):
+    &quot;&quot;&quot;Return {&quot;concise&quot;: bool, &quot;grounded&quot;: bool}.
+
+    concise: two sentences or fewer.
+    grounded: the output contains ABSTAIN, or it has a citation and every cited ID is allowed.
+    &quot;&quot;&quot;
+    cited = CITATION.findall(output)
+    grounded = ABSTAIN in output or (bool(cited) and all(source in allowed_ids for source in cited))
+    return {&quot;concise&quot;: count_sentences(output) &lt;= 2, &quot;grounded&quot;: grounded}
+
+
+def compare(before, after):
+    &quot;&quot;&quot;Compare two runs of the same cases. Each run is {case_id: passed}.
+
+    Return {&quot;improved&quot;: [ids], &quot;regressed&quot;: [ids]} with sorted IDs.
+    Raise ValueError if the runs do not cover the same cases.
+    &quot;&quot;&quot;
+    if before.keys() != after.keys():
+        raise ValueError(&quot;both runs must cover the same cases&quot;)
+    return {
+        &quot;improved&quot;: sorted(case for case in before if after[case] and not before[case]),
+        &quot;regressed&quot;: sorted(case for case in before if before[case] and not after[case]),
+    }</code></pre></details>
+        <p><strong>Go further</strong> · Run two prompt versions on ten questions with any model you have access to and feed the results to your compare function.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#prompting">04 · Prompt engineering</a>
+        </div>
+      </article><article class="card lab-card" id="lab-context" data-lab="context">
+        <p class="meta">Lab 05 · about 40 minutes</p>
+        <h3>Pack a context into a token budget</h3>
+        <p>Select parts by priority, refuse to drop required ones, and compact a history without losing its source IDs.</p>
+        <p>Edit <code>labs/context.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py context</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 05: fit context into a token budget without losing track of sources.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py context
+&quot;&quot;&quot;
+
+import math
+import re
+
+SOURCE_ID = re.compile(r&quot;\b[A-Z]+-\d+\b&quot;)
+
+
+def estimate_tokens(text):
+    &quot;&quot;&quot;Rough estimate: four characters per token, rounded up. A real tokenizer will differ.&quot;&quot;&quot;
+    return math.ceil(len(text) / 4)
+
+
+def pack_context(parts, budget):
+    &quot;&quot;&quot;Choose which parts to send. Each part is {&quot;id&quot;, &quot;text&quot;, &quot;priority&quot;}.
+
+    Priority 0 is required. Among the others, a lower number matters more, and ties keep
+    their original order. Go through the parts by priority and add each one that still fits.
+    A part that does not fit is dropped, but a later, smaller part may still fit.
+
+    Return {&quot;included&quot;: [ids], &quot;dropped&quot;: [ids], &quot;tokens&quot;: int}, with IDs in original order.
+    Raise ValueError if the required parts alone exceed the budget.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def compact_history(turns, keep_last, summarize):
+    &quot;&quot;&quot;Replace old turns with one summary and keep the last keep_last turns unchanged.
+
+    turns is a list of strings. summarize(old_turns) returns a string.
+    A summary may drop source IDs. Append any ID that was in the old turns but is missing
+    from the summary, as &quot; Sources: H-02, H-17&quot; in order of first appearance.
+    Return the turns unchanged when there is nothing old enough to summarize.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/context.py yourself first.
+
+Lab 05: fit context into a token budget without losing track of sources.
+&quot;&quot;&quot;
+
+import math
+import re
+
+SOURCE_ID = re.compile(r&quot;\b[A-Z]+-\d+\b&quot;)
+
+
+def estimate_tokens(text):
+    &quot;&quot;&quot;Rough estimate: four characters per token, rounded up. A real tokenizer will differ.&quot;&quot;&quot;
+    return math.ceil(len(text) / 4)
+
+
+def pack_context(parts, budget):
+    &quot;&quot;&quot;Choose which parts to send. Each part is {&quot;id&quot;, &quot;text&quot;, &quot;priority&quot;}.
+
+    Priority 0 is required. Among the others, a lower number matters more, and ties keep
+    their original order. Go through the parts by priority and add each one that still fits.
+    A part that does not fit is dropped, but a later, smaller part may still fit.
+
+    Return {&quot;included&quot;: [ids], &quot;dropped&quot;: [ids], &quot;tokens&quot;: int}, with IDs in original order.
+    Raise ValueError if the required parts alone exceed the budget.
+    &quot;&quot;&quot;
+    included, used = set(), 0
+    for part in sorted(parts, key=lambda part: part[&quot;priority&quot;]):
+        cost = estimate_tokens(part[&quot;text&quot;])
+        if used + cost &lt;= budget:
+            included.add(part[&quot;id&quot;])
+            used += cost
+        elif part[&quot;priority&quot;] == 0:
+            raise ValueError(&quot;required parts exceed the budget&quot;)
+    return {
+        &quot;included&quot;: [part[&quot;id&quot;] for part in parts if part[&quot;id&quot;] in included],
+        &quot;dropped&quot;: [part[&quot;id&quot;] for part in parts if part[&quot;id&quot;] not in included],
+        &quot;tokens&quot;: used,
+    }
+
+
+def compact_history(turns, keep_last, summarize):
+    &quot;&quot;&quot;Replace old turns with one summary and keep the last keep_last turns unchanged.
+
+    turns is a list of strings. summarize(old_turns) returns a string.
+    A summary may drop source IDs. Append any ID that was in the old turns but is missing
+    from the summary, as &quot; Sources: H-02, H-17&quot; in order of first appearance.
+    Return the turns unchanged when there is nothing old enough to summarize.
+    &quot;&quot;&quot;
+    split = max(len(turns) - keep_last, 0)
+    old, recent = turns[:split], turns[split:]
+    if not old:
+        return list(turns)
+    summary = summarize(old)
+    kept = set(SOURCE_ID.findall(summary))
+    missing = [source for source in dict.fromkeys(SOURCE_ID.findall(&quot; &quot;.join(old))) if source not in kept]
+    if missing:
+        summary += &quot; Sources: &quot; + &quot;, &quot;.join(missing)
+    return [summary, *recent]</code></pre></details>
+        <p><strong>Go further</strong> · Replace the rough token estimate with a real tokenizer and measure how far off the estimate was.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#context">05 · Context engineering</a>
+        </div>
+      </article><article class="card lab-card" id="lab-coding-agents" data-lab="coding-agents">
+        <p class="meta">Lab 06 · about 45 minutes</p>
+        <h3>Write the review that catches bad patches</h3>
+        <p>Write one acceptance test that accepts two correct patches and rejects seven broken ones.</p>
+        <p>Edit <code>labs/coding_agents.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py coding-agents</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 06: write the acceptance test that catches a bad patch.
+
+An agent was given this issue:
+
+    rank_results(results) returns search results with the highest score first.
+    Results with the same score keep their original order.
+    The input list is not modified. An empty list returns an empty list.
+
+Each result is {&quot;title&quot;: str, &quot;score&quot;: number}. Several patches came back, each with a
+confident summary. Your job is to write the review that separates good ones from bad ones.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py coding-agents
+&quot;&quot;&quot;
+
+
+def review_patch(rank_results):
+    &quot;&quot;&quot;Return a list of problems found in the patch. An empty list means it is acceptable.
+
+    Call rank_results on inputs you choose and compare with the issue above.
+    A patch that raises an exception is a problem to report, not a crash in your review.
+    Do not reject a patch for how it is written, only for what it does.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/coding_agents.py yourself first.
+
+Lab 06: write the acceptance test that catches a bad patch.
+
+An agent was given this issue:
+
+    rank_results(results) returns search results with the highest score first.
+    Results with the same score keep their original order.
+    The input list is not modified. An empty list returns an empty list.
+
+Each result is {&quot;title&quot;: str, &quot;score&quot;: number}. Several patches came back, each with a
+confident summary. Your job is to write the review that separates good ones from bad ones.
+&quot;&quot;&quot;
+
+
+def review_patch(rank_results):
+    &quot;&quot;&quot;Return a list of problems found in the patch. An empty list means it is acceptable.
+
+    Call rank_results on inputs you choose and compare with the issue above.
+    A patch that raises an exception is a problem to report, not a crash in your review.
+    Do not reject a patch for how it is written, only for what it does.
+    &quot;&quot;&quot;
+    problems = []
+
+    def run(results):
+        try:
+            return rank_results(results)
+        except Exception as error:
+            problems.append(f&quot;raised {type(error).__name__} for {len(results)} results&quot;)
+            return None
+
+    if run([]) != [] and not problems:
+        problems.append(&quot;an empty input should return an empty list&quot;)
+
+    # Titles are deliberately not alphabetical, so sorting by title shows up as a tie failure.
+    results = [
+        {&quot;title&quot;: &quot;Leave&quot;, &quot;score&quot;: 2},
+        {&quot;title&quot;: &quot;Travel&quot;, &quot;score&quot;: 5},
+        {&quot;title&quot;: &quot;Expenses&quot;, &quot;score&quot;: 2},
+        {&quot;title&quot;: &quot;Security&quot;, &quot;score&quot;: 2},
+    ]
+    original = list(results)
+    ranked = run(results)
+    if ranked is not None:
+        titles = [result[&quot;title&quot;] for result in ranked]
+        if sorted(titles) != sorted(result[&quot;title&quot;] for result in original):
+            problems.append(&quot;results were lost or duplicated&quot;)
+        elif titles[0] != &quot;Travel&quot;:
+            problems.append(&quot;the highest score should come first&quot;)
+        elif titles != [&quot;Travel&quot;, &quot;Leave&quot;, &quot;Expenses&quot;, &quot;Security&quot;]:
+            problems.append(&quot;tied results should keep their original order&quot;)
+        if results != original:
+            problems.append(&quot;the input list was modified&quot;)
+    return problems</code></pre></details>
+        <p><strong>Go further</strong> · Ask a coding agent to solve the same issue, run your review on its patch, and add any case you had missed.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#coding-agents">06 · Coding agents</a>
+        </div>
+      </article><article class="card lab-card" id="lab-foundations" data-lab="foundations">
+        <p class="meta">Lab 07 · about 60 minutes</p>
+        <h3>Train a model with nothing but arithmetic</h3>
+        <p>Write the loss, its gradients, and a training loop, then check your gradients against a numerical estimate.</p>
+        <p>Edit <code>labs/foundations.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py foundations</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 07: train a model with gradient descent, using nothing but arithmetic.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py foundations
+&quot;&quot;&quot;
+
+import math
+
+
+def cosine_similarity(a, b):
+    &quot;&quot;&quot;Return dot(a, b) / (length of a * length of b) for two equal-length lists.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def loss(weight, bias, data):
+    &quot;&quot;&quot;Mean squared error of the prediction weight * x + bias over (x, y) pairs.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def gradients(weight, bias, data):
+    &quot;&quot;&quot;Return (d loss / d weight, d loss / d bias).
+
+    Apply the chain rule to one squared error: its slope is 2 * error times the slope of
+    the prediction, which is x for the weight and 1 for the bias. Then average.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def train(data, learning_rate, steps):
+    &quot;&quot;&quot;Start from weight = bias = 0 and take gradient steps.
+
+    Return (weight, bias, history), where history is the loss before each step.
+    Compute both gradients before changing either parameter.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/foundations.py yourself first.
+
+Lab 07: train a model with gradient descent, using nothing but arithmetic.
+&quot;&quot;&quot;
+
+import math
+
+
+def cosine_similarity(a, b):
+    &quot;&quot;&quot;Return dot(a, b) / (length of a * length of b) for two equal-length lists.&quot;&quot;&quot;
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
+    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+
+def loss(weight, bias, data):
+    &quot;&quot;&quot;Mean squared error of the prediction weight * x + bias over (x, y) pairs.&quot;&quot;&quot;
+    return sum((weight * x + bias - y) ** 2 for x, y in data) / len(data)
+
+
+def gradients(weight, bias, data):
+    &quot;&quot;&quot;Return (d loss / d weight, d loss / d bias).
+
+    Apply the chain rule to one squared error: its slope is 2 * error times the slope of
+    the prediction, which is x for the weight and 1 for the bias. Then average.
+    &quot;&quot;&quot;
+    n = len(data)
+    errors = [(weight * x + bias - y, x) for x, y in data]
+    return sum(2 * error * x for error, x in errors) / n, sum(2 * error for error, _ in errors) / n
+
+
+def train(data, learning_rate, steps):
+    &quot;&quot;&quot;Start from weight = bias = 0 and take gradient steps.
+
+    Return (weight, bias, history), where history is the loss before each step.
+    Compute both gradients before changing either parameter.
+    &quot;&quot;&quot;
+    weight = bias = 0.0
+    history = []
+    for _ in range(steps):
+        history.append(loss(weight, bias, data))
+        weight_slope, bias_slope = gradients(weight, bias, data)
+        weight -= learning_rate * weight_slope
+        bias -= learning_rate * bias_slope
+    return weight, bias, history</code></pre></details>
+        <p><strong>Go further</strong> · Add a second input feature and confirm that the gradient check still passes.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#foundations">07 · Math &amp; neural network basics</a>
+        </div>
+      </article><article class="card lab-card" id="lab-pretraining" data-lab="pretraining">
+        <p class="meta">Lab 08 · about 60 minutes</p>
+        <h3>Bigram model and causal attention</h3>
+        <p>Train a next-word model from counts, measure its cross-entropy, and implement attention that cannot see the future.</p>
+        <p>Edit <code>labs/pretraining.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py pretraining</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 08: train a bigram language model and build causal attention by hand.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py pretraining
+&quot;&quot;&quot;
+
+import math
+
+
+def make_pairs(tokens):
+    &quot;&quot;&quot;Return (previous, next) training pairs. [&quot;the&quot;, &quot;door&quot;, &quot;opens&quot;] gives two pairs.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def train_bigram(tokens, vocabulary, smoothing=1.0):
+    &quot;&quot;&quot;Return model[previous][next] = probability for every pair of vocabulary words.
+
+    Count each pair, add smoothing to every count, and divide by the row total.
+    Smoothing keeps unseen pairs above zero so their loss stays finite.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def cross_entropy(model, tokens):
+    &quot;&quot;&quot;Return the average of -ln(probability assigned to the observed next token).&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def causal_attention(queries, keys, values):
+    &quot;&quot;&quot;Single-head attention where position i can only use positions 0 to i.
+
+    Each argument is a list of vectors, one per position.
+    score(i, j) = dot(query_i, key_j) / sqrt(length of a key vector)
+    Softmax the allowed scores for position i, then return the weighted sum of the values.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/pretraining.py yourself first.
+
+Lab 08: train a bigram language model and build causal attention by hand.
+&quot;&quot;&quot;
+
+import math
+
+
+def make_pairs(tokens):
+    &quot;&quot;&quot;Return (previous, next) training pairs. [&quot;the&quot;, &quot;door&quot;, &quot;opens&quot;] gives two pairs.&quot;&quot;&quot;
+    return list(zip(tokens, tokens[1:]))
+
+
+def train_bigram(tokens, vocabulary, smoothing=1.0):
+    &quot;&quot;&quot;Return model[previous][next] = probability for every pair of vocabulary words.
+
+    Count each pair, add smoothing to every count, and divide by the row total.
+    Smoothing keeps unseen pairs above zero so their loss stays finite.
+    &quot;&quot;&quot;
+    counts = {previous: {word: smoothing for word in vocabulary} for previous in vocabulary}
+    for previous, following in make_pairs(tokens):
+        counts[previous][following] += 1
+    model = {}
+    for previous, row in counts.items():
+        total = sum(row.values())
+        model[previous] = {word: count / total for word, count in row.items()}
+    return model
+
+
+def cross_entropy(model, tokens):
+    &quot;&quot;&quot;Return the average of -ln(probability assigned to the observed next token).&quot;&quot;&quot;
+    pairs = make_pairs(tokens)
+    return -sum(math.log(model[previous][following]) for previous, following in pairs) / len(pairs)
+
+
+def causal_attention(queries, keys, values):
+    &quot;&quot;&quot;Single-head attention where position i can only use positions 0 to i.
+
+    Each argument is a list of vectors, one per position.
+    score(i, j) = dot(query_i, key_j) / sqrt(length of a key vector)
+    Softmax the allowed scores for position i, then return the weighted sum of the values.
+    &quot;&quot;&quot;
+    scale = math.sqrt(len(keys[0]))
+    outputs = []
+    for i, query in enumerate(queries):
+        scores = [sum(q * k for q, k in zip(query, keys[j])) / scale for j in range(i + 1)]
+        largest = max(scores)
+        weights = [math.exp(score - largest) for score in scores]
+        total = sum(weights)
+        outputs.append([
+            sum(weights[j] / total * values[j][d] for j in range(i + 1)) for d in range(len(values[0]))
+        ])
+    return outputs</code></pre></details>
+        <p><strong>Go further</strong> · Train on one chapter of a public-domain book, test on another, and plot both losses as you change the smoothing.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#pretraining">08 · LLMs &amp; pretraining</a>
+        </div>
+      </article><article class="card lab-card" id="lab-fine-tuning" data-lab="fine-tuning">
+        <p class="meta">Lab 09 · about 45 minutes</p>
+        <h3>Apply and merge a LoRA adapter</h3>
+        <p>Count adapter weights, run a forward pass with the adapter, merge it, and list the categories that got worse.</p>
+        <p>Edit <code>labs/fine_tuning.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py fine-tuning</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 09: apply a LoRA adapter and check it for regressions.
+
+A matrix is a list of rows. For a layer with n inputs and m outputs:
+  base weight W is m x n, adapter B is m x rank, adapter A is rank x n.
+The adapted weight is W + (alpha / rank) * B A.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py fine-tuning
+&quot;&quot;&quot;
+
+
+def matvec(matrix, vector):
+    &quot;&quot;&quot;Multiply a matrix by a vector. This one is done for you.&quot;&quot;&quot;
+    return [sum(m * v for m, v in zip(row, vector, strict=True)) for row in matrix]
+
+
+def adapter_parameters(outputs, inputs, rank):
+    &quot;&quot;&quot;Return (adapter parameter count, that count as a fraction of the base matrix).&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def lora_forward(base, a, b, alpha, vector):
+    &quot;&quot;&quot;Return W x + (alpha / rank) * B (A x) without building the merged matrix.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def merge(base, a, b, alpha):
+    &quot;&quot;&quot;Return the merged weight W + (alpha / rank) * B A as a new matrix.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def regressions(base_scores, tuned_scores, tolerance):
+    &quot;&quot;&quot;Return the sorted categories where the tuned score fell by more than tolerance.
+
+    Both arguments are {category: score}. A category missing from tuned_scores was never
+    checked, so raise ValueError instead of ignoring it.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/fine_tuning.py yourself first.
+
+Lab 09: apply a LoRA adapter and check it for regressions.
+
+A matrix is a list of rows. For a layer with n inputs and m outputs:
+  base weight W is m x n, adapter B is m x rank, adapter A is rank x n.
+The adapted weight is W + (alpha / rank) * B A.
+&quot;&quot;&quot;
+
+
+def matvec(matrix, vector):
+    &quot;&quot;&quot;Multiply a matrix by a vector. This one is done for you.&quot;&quot;&quot;
+    return [sum(m * v for m, v in zip(row, vector, strict=True)) for row in matrix]
+
+
+def adapter_parameters(outputs, inputs, rank):
+    &quot;&quot;&quot;Return (adapter parameter count, that count as a fraction of the base matrix).&quot;&quot;&quot;
+    count = outputs * rank + rank * inputs
+    return count, count / (outputs * inputs)
+
+
+def lora_forward(base, a, b, alpha, vector):
+    &quot;&quot;&quot;Return W x + (alpha / rank) * B (A x) without building the merged matrix.&quot;&quot;&quot;
+    scale = alpha / len(a)
+    update = matvec(b, matvec(a, vector))
+    return [y + scale * delta for y, delta in zip(matvec(base, vector), update)]
+
+
+def merge(base, a, b, alpha):
+    &quot;&quot;&quot;Return the merged weight W + (alpha / rank) * B A as a new matrix.&quot;&quot;&quot;
+    rank = len(a)
+    scale = alpha / rank
+    return [
+        [weight + scale * sum(b[i][r] * a[r][j] for r in range(rank)) for j, weight in enumerate(row)]
+        for i, row in enumerate(base)
+    ]
+
+
+def regressions(base_scores, tuned_scores, tolerance):
+    &quot;&quot;&quot;Return the sorted categories where the tuned score fell by more than tolerance.
+
+    Both arguments are {category: score}. A category missing from tuned_scores was never
+    checked, so raise ValueError instead of ignoring it.
+    &quot;&quot;&quot;
+    missing = base_scores.keys() - tuned_scores.keys()
+    if missing:
+        raise ValueError(f&quot;not evaluated: {sorted(missing)}&quot;)
+    return sorted(name for name, score in base_scores.items() if score - tuned_scores[name] &gt; tolerance)</code></pre></details>
+        <p><strong>Go further</strong> · Follow the Hugging Face fine-tuning chapter with a small model and use your regressions function on the results.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#fine-tuning">09 · Fine-tuning</a>
+        </div>
+      </article><article class="card lab-card" id="lab-gpus" data-lab="gpus">
+        <p class="meta">Lab 10 · about 45 minutes</p>
+        <h3>Plan memory and pick a configuration</h3>
+        <p>Calculate weight and cache size, test a published benchmark for consistency, and choose a setting within a latency limit.</p>
+        <p>Edit <code>labs/gpus.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py gpus</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 10: budget GPU memory and choose a serving configuration from recorded results.
+
+RECORDED is the published concurrency table for Qwen2.5-1.5B-Instruct on an RTX 5080
+Laptop GPU with 512 input and 128 output tokens. Times are in milliseconds.
+Source: https://github.com/hx-hudson/vLLM-Inference-Benchmark
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py gpus
+&quot;&quot;&quot;
+
+RECORDED = [
+    {&quot;concurrency&quot;: 1, &quot;p50_ttft&quot;: 51.6, &quot;p99_ttft&quot;: 111.5, &quot;p50_tpot&quot;: 8.27, &quot;tokens_per_s&quot;: 115.4},
+    {&quot;concurrency&quot;: 4, &quot;p50_ttft&quot;: 139.9, &quot;p99_ttft&quot;: 218.0, &quot;p50_tpot&quot;: 8.53, &quot;tokens_per_s&quot;: 420.3},
+    {&quot;concurrency&quot;: 8, &quot;p50_ttft&quot;: 217.3, &quot;p99_ttft&quot;: 313.3, &quot;p50_tpot&quot;: 9.19, &quot;tokens_per_s&quot;: 749.7},
+    {&quot;concurrency&quot;: 16, &quot;p50_ttft&quot;: 364.0, &quot;p99_ttft&quot;: 503.6, &quot;p50_tpot&quot;: 10.54, &quot;tokens_per_s&quot;: 1214.8},
+    {&quot;concurrency&quot;: 32, &quot;p50_ttft&quot;: 445.1, &quot;p99_ttft&quot;: 996.2, &quot;p50_tpot&quot;: 14.93, &quot;tokens_per_s&quot;: 1767.1},
+    {&quot;concurrency&quot;: 64, &quot;p50_ttft&quot;: 1132.5, &quot;p99_ttft&quot;: 2020.0, &quot;p50_tpot&quot;: 18.78, &quot;tokens_per_s&quot;: 2291.4},
+]
+
+
+def weights_gb(parameters, bits):
+    &quot;&quot;&quot;Return the weight size in decimal gigabytes (1 GB = 1e9 bytes).&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def kv_cache_gb(layers, kv_heads, head_dim, tokens, sequences, bytes_per_value=2):
+    &quot;&quot;&quot;Return the attention cache size in decimal gigabytes.
+
+    Every layer stores one key vector and one value vector per KV head for every cached
+    token of every sequence. tokens counts prompt plus generated tokens per sequence.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def expected_tokens_per_s(row, output_tokens):
+    &quot;&quot;&quot;Estimate output throughput from latency, as a sanity check on a benchmark table.
+
+    One request takes about p50_ttft + p50_tpot * (output_tokens - 1) milliseconds.
+    With a constant number of requests in flight, requests per second is
+    concurrency / seconds per request.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def choose_configuration(rows, max_p99_ttft):
+    &quot;&quot;&quot;Return the row with the highest throughput whose p99_ttft is within the limit.
+
+    Return None when no row qualifies.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/gpus.py yourself first.
+
+Lab 10: budget GPU memory and choose a serving configuration from recorded results.
+
+RECORDED is the published concurrency table for Qwen2.5-1.5B-Instruct on an RTX 5080
+Laptop GPU with 512 input and 128 output tokens. Times are in milliseconds.
+Source: https://github.com/hx-hudson/vLLM-Inference-Benchmark
+&quot;&quot;&quot;
+
+RECORDED = [
+    {&quot;concurrency&quot;: 1, &quot;p50_ttft&quot;: 51.6, &quot;p99_ttft&quot;: 111.5, &quot;p50_tpot&quot;: 8.27, &quot;tokens_per_s&quot;: 115.4},
+    {&quot;concurrency&quot;: 4, &quot;p50_ttft&quot;: 139.9, &quot;p99_ttft&quot;: 218.0, &quot;p50_tpot&quot;: 8.53, &quot;tokens_per_s&quot;: 420.3},
+    {&quot;concurrency&quot;: 8, &quot;p50_ttft&quot;: 217.3, &quot;p99_ttft&quot;: 313.3, &quot;p50_tpot&quot;: 9.19, &quot;tokens_per_s&quot;: 749.7},
+    {&quot;concurrency&quot;: 16, &quot;p50_ttft&quot;: 364.0, &quot;p99_ttft&quot;: 503.6, &quot;p50_tpot&quot;: 10.54, &quot;tokens_per_s&quot;: 1214.8},
+    {&quot;concurrency&quot;: 32, &quot;p50_ttft&quot;: 445.1, &quot;p99_ttft&quot;: 996.2, &quot;p50_tpot&quot;: 14.93, &quot;tokens_per_s&quot;: 1767.1},
+    {&quot;concurrency&quot;: 64, &quot;p50_ttft&quot;: 1132.5, &quot;p99_ttft&quot;: 2020.0, &quot;p50_tpot&quot;: 18.78, &quot;tokens_per_s&quot;: 2291.4},
+]
+
+
+def weights_gb(parameters, bits):
+    &quot;&quot;&quot;Return the weight size in decimal gigabytes (1 GB = 1e9 bytes).&quot;&quot;&quot;
+    return parameters * bits / 8 / 1e9
+
+
+def kv_cache_gb(layers, kv_heads, head_dim, tokens, sequences, bytes_per_value=2):
+    &quot;&quot;&quot;Return the attention cache size in decimal gigabytes.
+
+    Every layer stores one key vector and one value vector per KV head for every cached
+    token of every sequence. tokens counts prompt plus generated tokens per sequence.
+    &quot;&quot;&quot;
+    return 2 * layers * kv_heads * head_dim * tokens * sequences * bytes_per_value / 1e9
+
+
+def expected_tokens_per_s(row, output_tokens):
+    &quot;&quot;&quot;Estimate output throughput from latency, as a sanity check on a benchmark table.
+
+    One request takes about p50_ttft + p50_tpot * (output_tokens - 1) milliseconds.
+    With a constant number of requests in flight, requests per second is
+    concurrency / seconds per request.
+    &quot;&quot;&quot;
+    seconds = (row[&quot;p50_ttft&quot;] + row[&quot;p50_tpot&quot;] * (output_tokens - 1)) / 1000
+    return row[&quot;concurrency&quot;] / seconds * output_tokens
+
+
+def choose_configuration(rows, max_p99_ttft):
+    &quot;&quot;&quot;Return the row with the highest throughput whose p99_ttft is within the limit.
+
+    Return None when no row qualifies.
+    &quot;&quot;&quot;
+    allowed = [row for row in rows if row[&quot;p99_ttft&quot;] &lt;= max_p99_ttft]
+    return max(allowed, key=lambda row: row[&quot;tokens_per_s&quot;], default=None)</code></pre></details>
+        <p><strong>Go further</strong> · Look up the layer count and KV heads of a model you use and calculate how many long conversations fit on your GPU.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#gpus">10 · GPUs &amp; CUDA</a>
+        </div>
+      </article><article class="card lab-card" id="lab-quantization" data-lab="quantization">
+        <p class="meta">Lab 11 · about 40 minutes</p>
+        <h3>Quantize weights and contain an outlier</h3>
+        <p>Write symmetric quantization, then show how much per-group scales reduce the error.</p>
+        <p>Edit <code>labs/quantization.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py quantization</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 11: quantize weights and see why the scale matters.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py quantization
+&quot;&quot;&quot;
+
+
+def quantize(values, bits):
+    &quot;&quot;&quot;Symmetric quantization. Return (integers, scale).
+
+    limit = 2 ** (bits - 1) - 1, for example 7 for 4 bits.
+    scale = largest absolute value / limit, or 1.0 if every value is zero.
+    Each integer is round(value / scale).
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def dequantize(integers, scale):
+    &quot;&quot;&quot;Return the approximate original values.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def quantize_groups(values, bits, group_size):
+    &quot;&quot;&quot;Quantize each run of group_size values with its own scale.
+
+    Return a list of (integers, scale) pairs. The last group may be shorter.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def mean_squared_error(values, groups):
+    &quot;&quot;&quot;Compare the original values with a list of (integers, scale) groups.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def bits_per_weight(bits, group_size, scale_bits=16):
+    &quot;&quot;&quot;Return the storage cost per weight once each group&#x27;s scale is included.&quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/quantization.py yourself first.
+
+Lab 11: quantize weights and see why the scale matters.
+&quot;&quot;&quot;
+
+
+def quantize(values, bits):
+    &quot;&quot;&quot;Symmetric quantization. Return (integers, scale).
+
+    limit = 2 ** (bits - 1) - 1, for example 7 for 4 bits.
+    scale = largest absolute value / limit, or 1.0 if every value is zero.
+    Each integer is round(value / scale).
+    &quot;&quot;&quot;
+    limit = 2 ** (bits - 1) - 1
+    scale = max(abs(value) for value in values) / limit or 1.0
+    return [round(value / scale) for value in values], scale
+
+
+def dequantize(integers, scale):
+    &quot;&quot;&quot;Return the approximate original values.&quot;&quot;&quot;
+    return [integer * scale for integer in integers]
+
+
+def quantize_groups(values, bits, group_size):
+    &quot;&quot;&quot;Quantize each run of group_size values with its own scale.
+
+    Return a list of (integers, scale) pairs. The last group may be shorter.
+    &quot;&quot;&quot;
+    return [quantize(values[i:i + group_size], bits) for i in range(0, len(values), group_size)]
+
+
+def mean_squared_error(values, groups):
+    &quot;&quot;&quot;Compare the original values with a list of (integers, scale) groups.&quot;&quot;&quot;
+    restored = [value for integers, scale in groups for value in dequantize(integers, scale)]
+    return sum((a - b) ** 2 for a, b in zip(values, restored, strict=True)) / len(values)
+
+
+def bits_per_weight(bits, group_size, scale_bits=16):
+    &quot;&quot;&quot;Return the storage cost per weight once each group&#x27;s scale is included.&quot;&quot;&quot;
+    return bits + scale_bits / group_size</code></pre></details>
+        <p><strong>Go further</strong> · Plot error against bits per weight for group sizes 8, 32 and 128, and pick the best trade-off.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#quantization">11 · Quantization &amp; inference</a>
+        </div>
+      </article><article class="card lab-card" id="lab-rag" data-lab="rag">
+        <p class="meta">Lab 12 · about 60 minutes</p>
+        <h3>Search a handbook with BM25 and rank fusion</h3>
+        <p>Implement BM25, recall at k and rank fusion, and see which question keyword search cannot answer.</p>
+        <p>Edit <code>labs/rag.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py rag</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 12: build keyword search, combine rankings and measure retrieval.
+
+HANDBOOK maps document IDs to text. QUESTIONS pairs a question with the IDs that answer it.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py rag
+&quot;&quot;&quot;
+
+import math
+import re
+
+HANDBOOK = {
+    &quot;H-02&quot;: &quot;Employees receive 25 days of annual leave each calendar year.&quot;,
+    &quot;H-05&quot;: &quot;Travel must be booked through the travel desk before the trip.&quot;,
+    &quot;H-09&quot;: &quot;Expense reports are due within 30 days of the purchase. Attach a receipt.&quot;,
+    &quot;H-11&quot;: &quot;Report a lost laptop to the security desk within one hour.&quot;,
+    &quot;H-17&quot;: &quot;Up to five days of unused annual leave carry over into the next calendar year.&quot;,
+    &quot;H-21&quot;: &quot;Parental leave is 16 weeks. Tell your manager 8 weeks before it starts.&quot;,
+    &quot;H-24&quot;: &quot;Passwords must have 14 characters. Use the approved password manager.&quot;,
+}
+
+QUESTIONS = [
+    (&quot;How many days of unused leave carry over?&quot;, {&quot;H-17&quot;}),
+    (&quot;When is an expense report due?&quot;, {&quot;H-09&quot;}),
+    (&quot;Who do I tell about a lost laptop?&quot;, {&quot;H-11&quot;}),
+    (&quot;How long is parental leave?&quot;, {&quot;H-21&quot;}),
+    (&quot;How much vacation do I get?&quot;, {&quot;H-02&quot;}),
+]
+
+
+def tokenize(text):
+    &quot;&quot;&quot;Split text into lowercase words. This one is done for you.&quot;&quot;&quot;
+    return re.findall(r&quot;[a-z0-9]+&quot;, text.lower())
+
+
+def bm25_scores(query, documents, k1=1.5, b=0.75):
+    &quot;&quot;&quot;Return {document ID: BM25 score} for documents that share a word with the query.
+
+    For each distinct query word that appears in the document:
+      idf   = ln(1 + (N - df + 0.5) / (df + 0.5))
+      score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * length / average_length))
+    N is the number of documents, df how many contain the word, tf its count in this one.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def bm25_search(query, documents):
+    &quot;&quot;&quot;Return the IDs from bm25_scores, best first. Break ties by ID.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def recall_at_k(ranking, relevant, k):
+    &quot;&quot;&quot;Return the share of relevant IDs that appear in the first k results.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def reciprocal_rank(ranking, relevant):
+    &quot;&quot;&quot;Return 1 / position of the first relevant result, or 0.0 if there is none.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def fuse(rankings, k=60):
+    &quot;&quot;&quot;Combine rankings with reciprocal rank fusion. Return IDs, best first, ties by ID.
+
+    A document earns 1 / (k + position) from every ranking it appears in. This uses
+    positions only, so keyword and vector scores never have to share a scale.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/rag.py yourself first.
+
+Lab 12: build keyword search, combine rankings and measure retrieval.
+
+HANDBOOK maps document IDs to text. QUESTIONS pairs a question with the IDs that answer it.
+&quot;&quot;&quot;
+
+import math
+import re
+
+HANDBOOK = {
+    &quot;H-02&quot;: &quot;Employees receive 25 days of annual leave each calendar year.&quot;,
+    &quot;H-05&quot;: &quot;Travel must be booked through the travel desk before the trip.&quot;,
+    &quot;H-09&quot;: &quot;Expense reports are due within 30 days of the purchase. Attach a receipt.&quot;,
+    &quot;H-11&quot;: &quot;Report a lost laptop to the security desk within one hour.&quot;,
+    &quot;H-17&quot;: &quot;Up to five days of unused annual leave carry over into the next calendar year.&quot;,
+    &quot;H-21&quot;: &quot;Parental leave is 16 weeks. Tell your manager 8 weeks before it starts.&quot;,
+    &quot;H-24&quot;: &quot;Passwords must have 14 characters. Use the approved password manager.&quot;,
+}
+
+QUESTIONS = [
+    (&quot;How many days of unused leave carry over?&quot;, {&quot;H-17&quot;}),
+    (&quot;When is an expense report due?&quot;, {&quot;H-09&quot;}),
+    (&quot;Who do I tell about a lost laptop?&quot;, {&quot;H-11&quot;}),
+    (&quot;How long is parental leave?&quot;, {&quot;H-21&quot;}),
+    (&quot;How much vacation do I get?&quot;, {&quot;H-02&quot;}),
+]
+
+
+def tokenize(text):
+    &quot;&quot;&quot;Split text into lowercase words. This one is done for you.&quot;&quot;&quot;
+    return re.findall(r&quot;[a-z0-9]+&quot;, text.lower())
+
+
+def bm25_scores(query, documents, k1=1.5, b=0.75):
+    &quot;&quot;&quot;Return {document ID: BM25 score} for documents that share a word with the query.
+
+    For each distinct query word that appears in the document:
+      idf   = ln(1 + (N - df + 0.5) / (df + 0.5))
+      score += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * length / average_length))
+    N is the number of documents, df how many contain the word, tf its count in this one.
+    &quot;&quot;&quot;
+    words = {name: tokenize(text) for name, text in documents.items()}
+    average = sum(map(len, words.values())) / len(words)
+    scores = {}
+    for word in set(tokenize(query)):
+        containing = [name for name in words if word in words[name]]
+        idf = math.log(1 + (len(words) - len(containing) + 0.5) / (len(containing) + 0.5))
+        for name in containing:
+            tf = words[name].count(word)
+            length = 1 - b + b * len(words[name]) / average
+            scores[name] = scores.get(name, 0.0) + idf * tf * (k1 + 1) / (tf + k1 * length)
+    return scores
+
+
+def bm25_search(query, documents):
+    &quot;&quot;&quot;Return the IDs from bm25_scores, best first. Break ties by ID.&quot;&quot;&quot;
+    scores = bm25_scores(query, documents)
+    return sorted(scores, key=lambda name: (-scores[name], name))
+
+
+def recall_at_k(ranking, relevant, k):
+    &quot;&quot;&quot;Return the share of relevant IDs that appear in the first k results.&quot;&quot;&quot;
+    return len(relevant &amp; set(ranking[:k])) / len(relevant)
+
+
+def reciprocal_rank(ranking, relevant):
+    &quot;&quot;&quot;Return 1 / position of the first relevant result, or 0.0 if there is none.&quot;&quot;&quot;
+    for position, name in enumerate(ranking, start=1):
+        if name in relevant:
+            return 1 / position
+    return 0.0
+
+
+def fuse(rankings, k=60):
+    &quot;&quot;&quot;Combine rankings with reciprocal rank fusion. Return IDs, best first, ties by ID.
+
+    A document earns 1 / (k + position) from every ranking it appears in. This uses
+    positions only, so keyword and vector scores never have to share a scale.
+    &quot;&quot;&quot;
+    scores = {}
+    for ranking in rankings:
+        for position, name in enumerate(ranking, start=1):
+            scores[name] = scores.get(name, 0.0) + 1 / (k + position)
+    return sorted(scores, key=lambda name: (-scores[name], name))</code></pre></details>
+        <p><strong>Go further</strong> · Index 30 pages of your own notes, write 20 questions with known answers, and report recall at 3.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#rag">12 · Search &amp; RAG</a>
+        </div>
+      </article><article class="card lab-card" id="lab-agents" data-lab="agents">
+        <p class="meta">Lab 13 · about 60 minutes</p>
+        <h3>Write an agent loop that always stops</h3>
+        <p>Run tool calls with a budget, detect repetition, turn errors into feedback, and block writes without approval.</p>
+        <p>Edit <code>labs/agents.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py agents</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 13: write an agent loop that always stops and never exceeds its permissions.
+
+decide(steps) stands in for the model. It sees the steps so far and returns either
+  {&quot;tool&quot;: name, &quot;args&quot;: {...}}                 to call a tool, or
+  {&quot;answer&quot;: text, &quot;sources&quot;: [ids]}            to finish.
+
+tools maps a name to {&quot;run&quot;: function, &quot;writes&quot;: bool}.
+A step is {&quot;tool&quot;: name, &quot;args&quot;: {...}, &quot;result&quot;: value} or, when the call did not work,
+{&quot;tool&quot;: name, &quot;args&quot;: {...}, &quot;error&quot;: message}.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py agents
+&quot;&quot;&quot;
+
+
+def execute(call, tools, approve):
+    &quot;&quot;&quot;Run one tool call and return a step. Never raise.
+
+    - An unknown tool gives an error step.
+    - A tool with &quot;writes&quot;: True runs only if approve(call) returns True. Otherwise return
+      an error step. Read-only tools do not need approval.
+    - An exception inside the tool gives an error step with the exception&#x27;s message.
+    Error steps let the model see what went wrong and choose something else.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def run_agent(decide, tools, max_steps, approve=lambda call: False):
+    &quot;&quot;&quot;Run the loop. Return {&quot;status&quot;: str, &quot;answer&quot;: str or None, &quot;steps&quot;: [...]}.
+
+    status is one of:
+      &quot;answered&quot;   decide returned an answer
+      &quot;repeated&quot;   decide asked for a call identical to an earlier one (do not run it again)
+      &quot;budget&quot;     max_steps tool calls have run and decide still wants another
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/agents.py yourself first.
+
+Lab 13: write an agent loop that always stops and never exceeds its permissions.
+
+decide(steps) stands in for the model. It sees the steps so far and returns either
+  {&quot;tool&quot;: name, &quot;args&quot;: {...}}                 to call a tool, or
+  {&quot;answer&quot;: text, &quot;sources&quot;: [ids]}            to finish.
+
+tools maps a name to {&quot;run&quot;: function, &quot;writes&quot;: bool}.
+A step is {&quot;tool&quot;: name, &quot;args&quot;: {...}, &quot;result&quot;: value} or, when the call did not work,
+{&quot;tool&quot;: name, &quot;args&quot;: {...}, &quot;error&quot;: message}.
+&quot;&quot;&quot;
+
+
+def execute(call, tools, approve):
+    &quot;&quot;&quot;Run one tool call and return a step. Never raise.
+
+    - An unknown tool gives an error step.
+    - A tool with &quot;writes&quot;: True runs only if approve(call) returns True. Otherwise return
+      an error step. Read-only tools do not need approval.
+    - An exception inside the tool gives an error step with the exception&#x27;s message.
+    Error steps let the model see what went wrong and choose something else.
+    &quot;&quot;&quot;
+    step = {&quot;tool&quot;: call[&quot;tool&quot;], &quot;args&quot;: call[&quot;args&quot;]}
+    tool = tools.get(call[&quot;tool&quot;])
+    if tool is None:
+        return {**step, &quot;error&quot;: f&quot;unknown tool: {call[&#x27;tool&#x27;]}&quot;}
+    if tool[&quot;writes&quot;] and approve(call) is not True:
+        return {**step, &quot;error&quot;: &quot;not approved&quot;}
+    try:
+        return {**step, &quot;result&quot;: tool[&quot;run&quot;](**call[&quot;args&quot;])}
+    except Exception as error:
+        return {**step, &quot;error&quot;: str(error)}
+
+
+def run_agent(decide, tools, max_steps, approve=lambda call: False):
+    &quot;&quot;&quot;Run the loop. Return {&quot;status&quot;: str, &quot;answer&quot;: str or None, &quot;steps&quot;: [...]}.
+
+    status is one of:
+      &quot;answered&quot;   decide returned an answer
+      &quot;repeated&quot;   decide asked for a call identical to an earlier one (do not run it again)
+      &quot;budget&quot;     max_steps tool calls have run and decide still wants another
+    &quot;&quot;&quot;
+    steps = []
+    while True:
+        decision = decide(steps)
+        if &quot;answer&quot; in decision:
+            return {&quot;status&quot;: &quot;answered&quot;, &quot;answer&quot;: decision[&quot;answer&quot;], &quot;steps&quot;: steps}
+        if any(s[&quot;tool&quot;] == decision[&quot;tool&quot;] and s[&quot;args&quot;] == decision[&quot;args&quot;] for s in steps):
+            return {&quot;status&quot;: &quot;repeated&quot;, &quot;answer&quot;: None, &quot;steps&quot;: steps}
+        if len(steps) &gt;= max_steps:
+            return {&quot;status&quot;: &quot;budget&quot;, &quot;answer&quot;: None, &quot;steps&quot;: steps}
+        steps.append(execute(decision, tools, approve))</code></pre></details>
+        <p><strong>Go further</strong> · Connect decide to a real model with two read-only tools and record why each of 20 runs stopped.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#agents">13 · Workflows &amp; agentic AI</a>
+        </div>
+      </article><article class="card lab-card" id="lab-frameworks" data-lab="frameworks">
+        <p class="meta">Lab 14 · about 60 minutes</p>
+        <h3>Build a graph runner and a tool server</h3>
+        <p>Write a workflow that resumes from a checkpoint and a request handler for tools/list and tools/call.</p>
+        <p>Edit <code>labs/frameworks.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py frameworks</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 14: build the core of an orchestrator and of a tool server.
+
+Writing small versions shows what a graph framework and MCP do for you, and what they
+leave to your application.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py frameworks
+&quot;&quot;&quot;
+
+import copy
+
+
+def run_graph(nodes, start, state, save=lambda checkpoint: None):
+    &quot;&quot;&quot;Run named nodes until one returns None as the next node. Return the final state.
+
+    nodes[name](state) returns (updates, next_name). Merge updates into the state.
+    After each node, call save({&quot;next&quot;: next_name, &quot;state&quot;: &lt;deep copy of the state&gt;}).
+    Do not modify the state that was passed in.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def resume_graph(nodes, checkpoint, save=lambda checkpoint: None):
+    &quot;&quot;&quot;Continue from a saved checkpoint without repeating finished nodes.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def handle_request(request, tools):
+    &quot;&quot;&quot;Answer a simplified MCP-style JSON-RPC request.
+
+    tools maps a name to {&quot;description&quot;: str, &quot;inputSchema&quot;: dict, &quot;run&quot;: function}.
+    Every response has &quot;jsonrpc&quot;: &quot;2.0&quot; and the request&#x27;s &quot;id&quot;.
+
+    tools/list   result: {&quot;tools&quot;: [{&quot;name&quot;, &quot;description&quot;, &quot;inputSchema&quot;}, ...]}, by name
+    tools/call   params: {&quot;name&quot;, &quot;arguments&quot;}
+                 result: {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: str}], &quot;isError&quot;: bool}
+
+    An unknown method is a protocol error: {&quot;code&quot;: -32601, &quot;message&quot;: ...} under &quot;error&quot;.
+    An unknown tool is a protocol error with code -32602.
+    An exception inside a tool is a normal result with isError True and the exception&#x27;s
+    message as text, so the model can read it and try again.
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/frameworks.py yourself first.
+
+Lab 14: build the core of an orchestrator and of a tool server.
+
+Writing small versions shows what a graph framework and MCP do for you, and what they
+leave to your application.
+&quot;&quot;&quot;
+
+import copy
+
+
+def run_graph(nodes, start, state, save=lambda checkpoint: None):
+    &quot;&quot;&quot;Run named nodes until one returns None as the next node. Return the final state.
+
+    nodes[name](state) returns (updates, next_name). Merge updates into the state.
+    After each node, call save({&quot;next&quot;: next_name, &quot;state&quot;: &lt;deep copy of the state&gt;}).
+    Do not modify the state that was passed in.
+    &quot;&quot;&quot;
+    state = copy.deepcopy(state)
+    name = start
+    while name is not None:
+        updates, name = nodes[name](state)
+        state.update(updates)
+        save({&quot;next&quot;: name, &quot;state&quot;: copy.deepcopy(state)})
+    return state
+
+
+def resume_graph(nodes, checkpoint, save=lambda checkpoint: None):
+    &quot;&quot;&quot;Continue from a saved checkpoint without repeating finished nodes.&quot;&quot;&quot;
+    return run_graph(nodes, checkpoint[&quot;next&quot;], checkpoint[&quot;state&quot;], save)
+
+
+def handle_request(request, tools):
+    &quot;&quot;&quot;Answer a simplified MCP-style JSON-RPC request.
+
+    tools maps a name to {&quot;description&quot;: str, &quot;inputSchema&quot;: dict, &quot;run&quot;: function}.
+    Every response has &quot;jsonrpc&quot;: &quot;2.0&quot; and the request&#x27;s &quot;id&quot;.
+
+    tools/list   result: {&quot;tools&quot;: [{&quot;name&quot;, &quot;description&quot;, &quot;inputSchema&quot;}, ...]}, by name
+    tools/call   params: {&quot;name&quot;, &quot;arguments&quot;}
+                 result: {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: str}], &quot;isError&quot;: bool}
+
+    An unknown method is a protocol error: {&quot;code&quot;: -32601, &quot;message&quot;: ...} under &quot;error&quot;.
+    An unknown tool is a protocol error with code -32602.
+    An exception inside a tool is a normal result with isError True and the exception&#x27;s
+    message as text, so the model can read it and try again.
+    &quot;&quot;&quot;
+    response = {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: request[&quot;id&quot;]}
+    if request[&quot;method&quot;] == &quot;tools/list&quot;:
+        listed = [
+            {&quot;name&quot;: name, &quot;description&quot;: tool[&quot;description&quot;], &quot;inputSchema&quot;: tool[&quot;inputSchema&quot;]}
+            for name, tool in sorted(tools.items())
+        ]
+        return {**response, &quot;result&quot;: {&quot;tools&quot;: listed}}
+    if request[&quot;method&quot;] != &quot;tools/call&quot;:
+        return {**response, &quot;error&quot;: {&quot;code&quot;: -32601, &quot;message&quot;: f&quot;Unknown method: {request[&#x27;method&#x27;]}&quot;}}
+    name = request[&quot;params&quot;][&quot;name&quot;]
+    if name not in tools:
+        return {**response, &quot;error&quot;: {&quot;code&quot;: -32602, &quot;message&quot;: f&quot;Unknown tool: {name}&quot;}}
+    try:
+        text, is_error = str(tools[name][&quot;run&quot;](**request[&quot;params&quot;][&quot;arguments&quot;])), False
+    except Exception as error:
+        text, is_error = str(error), True
+    return {**response, &quot;result&quot;: {&quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: text}], &quot;isError&quot;: is_error}}</code></pre></details>
+        <p><strong>Go further</strong> · Rebuild the same workflow in LangGraph or with an official MCP SDK and compare the two versions line by line.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#frameworks">14 · Tools &amp; frameworks</a>
+        </div>
+      </article><article class="card lab-card" id="lab-security" data-lab="security">
+        <p class="meta">Lab 15 · about 50 minutes</p>
+        <h3>Put a permission check around tools</h3>
+        <p>Authorize tool calls, ask for approval after untrusted input, remove unsafe links, and redact logs.</p>
+        <p>Edit <code>labs/security.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py security</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 15: enforce permissions in code, where injected text cannot change them.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py security
+&quot;&quot;&quot;
+
+import re
+from urllib.parse import urlsplit
+
+LINK = re.compile(r&quot;!?\[([^\]]*)\]\(([^)\s]+)\)&quot;)
+EMAIL = re.compile(r&quot;[\w.+-]+@[\w-]+\.[\w.-]*\w&quot;)
+SECRET = re.compile(r&quot;\b(?:sk|key|token)[-_][A-Za-z0-9_-]{8,}&quot;)
+
+
+def risky_combination(tools):
+    &quot;&quot;&quot;Return True if one session has all three ingredients of a data leak.
+
+    Each tool has &quot;reads_private&quot;, &quot;reads_untrusted&quot; and &quot;sends_out&quot; booleans. The three
+    abilities may be spread over different tools.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def authorize(call, user, policy, saw_untrusted):
+    &quot;&quot;&quot;Decide whether a tool call may run. Return &quot;allow&quot;, &quot;ask&quot; or &quot;deny&quot;.
+
+    call is {&quot;tool&quot;: str, &quot;args&quot;: {...}}. user is {&quot;role&quot;: str, &quot;id&quot;: str}.
+    policy[tool] is {&quot;roles&quot;: [...], &quot;sends_out&quot;: bool, &quot;own_records_only&quot;: bool}.
+
+    Deny a tool that is not in the policy, or whose roles do not include the user&#x27;s role.
+    Deny an own_records_only tool unless args[&quot;user_id&quot;] equals the user&#x27;s id.
+    Ask a person when a tool sends data out and the session has read untrusted content.
+    Allow everything else.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def safe_links(markdown, allowed_hosts):
+    &quot;&quot;&quot;Replace each Markdown link or image with its label unless it is https to an allowed host.
+
+    Rendering an attacker&#x27;s image URL can send data out without a click. Compare the parsed
+    hostname exactly: &quot;docs.example.com.evil.test&quot; is not &quot;docs.example.com&quot;.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def redact(text):
+    &quot;&quot;&quot;Return text that is safer to log: EMAIL matches become [email], SECRET matches [secret].&quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/security.py yourself first.
+
+Lab 15: enforce permissions in code, where injected text cannot change them.
+&quot;&quot;&quot;
+
+import re
+from urllib.parse import urlsplit
+
+LINK = re.compile(r&quot;!?\[([^\]]*)\]\(([^)\s]+)\)&quot;)
+EMAIL = re.compile(r&quot;[\w.+-]+@[\w-]+\.[\w.-]*\w&quot;)
+SECRET = re.compile(r&quot;\b(?:sk|key|token)[-_][A-Za-z0-9_-]{8,}&quot;)
+
+
+def risky_combination(tools):
+    &quot;&quot;&quot;Return True if one session has all three ingredients of a data leak.
+
+    Each tool has &quot;reads_private&quot;, &quot;reads_untrusted&quot; and &quot;sends_out&quot; booleans. The three
+    abilities may be spread over different tools.
+    &quot;&quot;&quot;
+    return all(any(tool[ability] for tool in tools) for ability in (&quot;reads_private&quot;, &quot;reads_untrusted&quot;, &quot;sends_out&quot;))
+
+
+def authorize(call, user, policy, saw_untrusted):
+    &quot;&quot;&quot;Decide whether a tool call may run. Return &quot;allow&quot;, &quot;ask&quot; or &quot;deny&quot;.
+
+    call is {&quot;tool&quot;: str, &quot;args&quot;: {...}}. user is {&quot;role&quot;: str, &quot;id&quot;: str}.
+    policy[tool] is {&quot;roles&quot;: [...], &quot;sends_out&quot;: bool, &quot;own_records_only&quot;: bool}.
+
+    Deny a tool that is not in the policy, or whose roles do not include the user&#x27;s role.
+    Deny an own_records_only tool unless args[&quot;user_id&quot;] equals the user&#x27;s id.
+    Ask a person when a tool sends data out and the session has read untrusted content.
+    Allow everything else.
+    &quot;&quot;&quot;
+    rule = policy.get(call[&quot;tool&quot;])
+    if rule is None or user[&quot;role&quot;] not in rule[&quot;roles&quot;]:
+        return &quot;deny&quot;
+    if rule[&quot;own_records_only&quot;] and call[&quot;args&quot;].get(&quot;user_id&quot;) != user[&quot;id&quot;]:
+        return &quot;deny&quot;
+    if rule[&quot;sends_out&quot;] and saw_untrusted:
+        return &quot;ask&quot;
+    return &quot;allow&quot;
+
+
+def safe_links(markdown, allowed_hosts):
+    &quot;&quot;&quot;Replace each Markdown link or image with its label unless it is https to an allowed host.
+
+    Rendering an attacker&#x27;s image URL can send data out without a click. Compare the parsed
+    hostname exactly: &quot;docs.example.com.evil.test&quot; is not &quot;docs.example.com&quot;.
+    &quot;&quot;&quot;
+    def check(match):
+        url = urlsplit(match[2])
+        return match[0] if url.scheme == &quot;https&quot; and url.hostname in allowed_hosts else match[1]
+
+    return LINK.sub(check, markdown)
+
+
+def redact(text):
+    &quot;&quot;&quot;Return text that is safer to log: EMAIL matches become [email], SECRET matches [secret].&quot;&quot;&quot;
+    return SECRET.sub(&quot;[secret]&quot;, EMAIL.sub(&quot;[email]&quot;, text))</code></pre></details>
+        <p><strong>Go further</strong> · Write ten attack cases for the handbook assistant and run them against your authorize function.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#security">15 · Security &amp; safety</a>
+        </div>
+      </article><article class="card lab-card" id="lab-reliability" data-lab="reliability">
+        <p class="meta">Lab 16 · about 45 minutes</p>
+        <h3>Retry, measure and gate a release</h3>
+        <p>Compute tail latency, retry only what can recover, and hold a release that hides a weak category.</p>
+        <p>Edit <code>labs/reliability.py</code>, then run:</p>
+        <pre data-copy="Copy command" tabindex="0"><code>python3 labs/check.py reliability</code></pre>
+        <details class="self-check"><summary>Starter code</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Lab 16: measure tail latency, retry safely and decide whether to release.
+
+Fill in each function that raises NotImplementedError, then run:
+    python3 labs/check.py reliability
+&quot;&quot;&quot;
+
+import math
+
+
+class TransientError(Exception):
+    &quot;&quot;&quot;A failure that may succeed on retry, such as a timeout.&quot;&quot;&quot;
+
+
+def percentile(values, p):
+    &quot;&quot;&quot;Return the nearest-rank percentile: the value at position ceil(p / 100 * n), from 1.&quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def call_with_retry(function, attempts, base_delay, sleep, jitter=lambda: 1.0):
+    &quot;&quot;&quot;Call function() up to attempts times and return its result.
+
+    Retry only TransientError. Any other exception goes straight to the caller.
+    Before retry number n (starting at 0) call sleep(base_delay * 2 ** n * jitter()).
+    After the last attempt, raise the error without sleeping.
+    &quot;&quot;&quot;
+    raise NotImplementedError
+
+
+def release_gate(baseline, candidate, limits):
+    &quot;&quot;&quot;Return the sorted list of reasons to hold a release. An empty list means go ahead.
+
+    baseline and candidate are {&quot;scores&quot;: {category: float}, &quot;latencies_ms&quot;: [..], &quot;error_rate&quot;: float}.
+    limits is {&quot;max_score_drop&quot;: float, &quot;p99_ms&quot;: float, &quot;error_rate&quot;: float}.
+
+    Reasons:
+      &quot;score:&lt;category&gt;&quot;  the category fell by more than max_score_drop, or is missing
+      &quot;p99&quot;               the candidate&#x27;s p99 latency is above the limit
+      &quot;errors&quot;            the candidate&#x27;s error rate is above the limit
+    &quot;&quot;&quot;
+    raise NotImplementedError</code></pre></details>
+        <details class="self-check"><summary>Reference solution (try the lab first)</summary><pre data-copy="Copy code" tabindex="0"><code>&quot;&quot;&quot;Reference solution. Try labs/reliability.py yourself first.
+
+Lab 16: measure tail latency, retry safely and decide whether to release.
+&quot;&quot;&quot;
+
+import math
+
+
+class TransientError(Exception):
+    &quot;&quot;&quot;A failure that may succeed on retry, such as a timeout.&quot;&quot;&quot;
+
+
+def percentile(values, p):
+    &quot;&quot;&quot;Return the nearest-rank percentile: the value at position ceil(p / 100 * n), from 1.&quot;&quot;&quot;
+    return sorted(values)[max(math.ceil(p / 100 * len(values)), 1) - 1]
+
+
+def call_with_retry(function, attempts, base_delay, sleep, jitter=lambda: 1.0):
+    &quot;&quot;&quot;Call function() up to attempts times and return its result.
+
+    Retry only TransientError. Any other exception goes straight to the caller.
+    Before retry number n (starting at 0) call sleep(base_delay * 2 ** n * jitter()).
+    After the last attempt, raise the error without sleeping.
+    &quot;&quot;&quot;
+    for attempt in range(attempts):
+        try:
+            return function()
+        except TransientError:
+            if attempt == attempts - 1:
+                raise
+            sleep(base_delay * 2 ** attempt * jitter())
+
+
+def release_gate(baseline, candidate, limits):
+    &quot;&quot;&quot;Return the sorted list of reasons to hold a release. An empty list means go ahead.
+
+    baseline and candidate are {&quot;scores&quot;: {category: float}, &quot;latencies_ms&quot;: [..], &quot;error_rate&quot;: float}.
+    limits is {&quot;max_score_drop&quot;: float, &quot;p99_ms&quot;: float, &quot;error_rate&quot;: float}.
+
+    Reasons:
+      &quot;score:&lt;category&gt;&quot;  the category fell by more than max_score_drop, or is missing
+      &quot;p99&quot;               the candidate&#x27;s p99 latency is above the limit
+      &quot;errors&quot;            the candidate&#x27;s error rate is above the limit
+    &quot;&quot;&quot;
+    reasons = []
+    for category, score in baseline[&quot;scores&quot;].items():
+        new_score = candidate[&quot;scores&quot;].get(category)
+        if new_score is None or score - new_score &gt; limits[&quot;max_score_drop&quot;]:
+            reasons.append(f&quot;score:{category}&quot;)
+    if percentile(candidate[&quot;latencies_ms&quot;], 99) &gt; limits[&quot;p99_ms&quot;]:
+        reasons.append(&quot;p99&quot;)
+    if candidate[&quot;error_rate&quot;] &gt; limits[&quot;error_rate&quot;]:
+        reasons.append(&quot;errors&quot;)
+    return sorted(reasons)</code></pre></details>
+        <p><strong>Go further</strong> · Run your release gate automatically on every pull request of a project you own.</p>
+        <div class="stage-foot">
+          <label hidden><input type="checkbox"> All checks pass</label>
+          <a href="learning.html#reliability">16 · Deployment &amp; reliability</a>
+        </div>
+      </article></section>
+  </main>
+  <footer class="wrap footer">
+    <span>AI Engineering Roadmap</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

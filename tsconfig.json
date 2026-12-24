@@ -9,5 +9,5 @@
     "rootDir": "src",
     "outDir": ".build"
   },
-  "include": ["src/build.ts", "src/content.ts"]
+  "include": ["src/build.ts", "src/content.ts", "src/study.ts"]
 }

@@ -20,7 +20,7 @@
         <span>AI Engineering Roadmap</span>
       </a>
       <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="projects.html">Projects</a><a href="library.html" aria-current="page">Library</a></nav>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="practice.html">Practice</a><a href="projects.html">Projects</a><a href="library.html" aria-current="page">Library</a></nav>
     </div>
   </header>
   <main class="page wrap" id="main">
@@ -34,8 +34,8 @@
       <form class="source-controls" id="source-filters" hidden>
         <label>Search<input type="search" name="query" placeholder="Try CUDA, Codex, or evaluation"></label>
         <label>Branch<select name="branch"><option value="">All branches</option><option value="use">AI Use</option><option value="build">AI Applications &amp; Agents</option><option value="models">Models</option><option value="data">Data</option><option value="gpu">GPUs &amp; Infrastructure</option><option value="eval">Evaluation &amp; Safety</option></select></label>
-        <label>Publisher<select name="publisher"><option value="">All publishers</option><option value="Anthropic">Anthropic</option><option value="Google">Google</option><option value="Hudson">Hudson</option><option value="Hugging Face">Hugging Face</option><option value="LangChain">LangChain</option><option value="llama.cpp">llama.cpp</option><option value="MCP">MCP</option><option value="MIT">MIT</option><option value="NVIDIA">NVIDIA</option><option value="OpenAI">OpenAI</option><option value="PyTorch">PyTorch</option><option value="Research">Research</option><option value="Stanford University">Stanford University</option><option value="UC Berkeley">UC Berkeley</option><option value="vLLM">vLLM</option></select></label>
-        <label>Resource type<select name="kind"><option value="">All resource types</option><option value="Case study">Case study</option><option value="Course">Course</option><option value="Docs">Docs</option><option value="Guide">Guide</option><option value="Paper">Paper</option><option value="Repository">Repository</option></select></label>
+        <label>Publisher<select name="publisher"><option value="">All publishers</option><option value="Andrej Karpathy">Andrej Karpathy</option><option value="Anthropic">Anthropic</option><option value="D2L.ai">D2L.ai</option><option value="Deisenroth, Faisal &amp; Ong">Deisenroth, Faisal &amp; Ong</option><option value="Google">Google</option><option value="Hudson">Hudson</option><option value="Hugging Face">Hugging Face</option><option value="Jay Alammar">Jay Alammar</option><option value="LangChain">LangChain</option><option value="llama.cpp">llama.cpp</option><option value="MCP">MCP</option><option value="MIT">MIT</option><option value="Nathan Lambert">Nathan Lambert</option><option value="NIST">NIST</option><option value="NVIDIA">NVIDIA</option><option value="OpenAI">OpenAI</option><option value="OWASP">OWASP</option><option value="PyTorch">PyTorch</option><option value="Research">Research</option><option value="Simon Willison">Simon Willison</option><option value="Stanford University">Stanford University</option><option value="UC Berkeley">UC Berkeley</option><option value="vLLM">vLLM</option></select></label>
+        <label>Resource type<select name="kind"><option value="">All resource types</option><option value="Book">Book</option><option value="Case study">Case study</option><option value="Course">Course</option><option value="Docs">Docs</option><option value="Guide">Guide</option><option value="Paper">Paper</option><option value="Repository">Repository</option></select></label>
       </form>
       <p class="meta neutral" id="source-count" role="status" hidden></p>
       <p id="source-empty" hidden>No sources match those filters.</p>
@@ -111,6 +111,14 @@
           <h3><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems">Machine Learning Crash Course · Production ML systems</a></h3>
           <span class="meta">Google · Course</span>
           <p>Read the module on testing deployments, comparing inference strategies, and monitoring failures across the system. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Google" data-kind="Course">
+          <h3><a href="https://developers.google.com/machine-learning/crash-course/neural-networks">Machine Learning Crash Course · Neural networks</a></h3>
+          <span class="meta">Google · Course</span>
+          <p>Start here if gradients are new to you. The module covers layers, activation functions, and backpropagation, with interactive exercises. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Andrej Karpathy" data-kind="Course">
+          <h3><a href="https://karpathy.ai/zero-to-hero.html">Neural Networks: Zero to Hero</a></h3>
+          <span class="meta">Andrej Karpathy · Course</span>
+          <p>Free video lectures that build backpropagation, a bigram model, and a small GPT in code. You need basic Python and some calculus. <span class="meta neutral">Models</span></p>
         </article><article class="source-row" data-source data-branch="use" data-publisher="OpenAI" data-kind="Docs">
           <h3><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a></h3>
           <span class="meta">OpenAI · Docs</span>
@@ -211,6 +219,70 @@
           <h3><a href="https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/">Mastering LLM Techniques · Inference Optimization</a></h3>
           <span class="meta">NVIDIA · Guide</span>
           <p>Read the technical explanations of prefill, decode, KV-cache memory, batching, and quantization before interpreting benchmark results. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="D2L.ai" data-kind="Book">
+          <h3><a href="https://d2l.ai/">Dive into Deep Learning</a></h3>
+          <span class="meta">D2L.ai · Book</span>
+          <p>Use this free book as a reference with runnable code. The preliminaries chapter covers the linear algebra, calculus, and probability you need. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Deisenroth, Faisal &amp; Ong" data-kind="Book">
+          <h3><a href="https://mml-book.github.io/">Mathematics for Machine Learning</a></h3>
+          <span class="meta">Deisenroth, Faisal &amp; Ong · Book</span>
+          <p>Free textbook for a deeper treatment of linear algebra, vector calculus, and probability. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Jay Alammar" data-kind="Guide">
+          <h3><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></h3>
+          <span class="meta">Jay Alammar · Guide</span>
+          <p>Follow the diagrams of queries, keys, and values before you read the original paper. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Andrej Karpathy" data-kind="Repository">
+          <h3><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></h3>
+          <span class="meta">Andrej Karpathy · Repository</span>
+          <p>Read a compact GPT training loop and train the character-level Shakespeare example on a CPU in minutes. The author now recommends nanochat for current work. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read how a model can learn from ranked answer pairs without a separate reward model. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="models" data-publisher="Nathan Lambert" data-kind="Book">
+          <h3><a href="https://rlhfbook.com/">Reinforcement Learning from Human Feedback</a></h3>
+          <span class="meta">Nathan Lambert · Book</span>
+          <p>Free online book on post-training, from preference data and reward models to direct alignment methods. <span class="meta neutral">Models</span></p>
+        </article><article class="source-row" data-source data-branch="gpu" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for LLM Serving with PagedAttention</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read why attention cache memory limits serving and how vLLM manages it. <span class="meta neutral">GPUs &amp; Infrastructure</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Learn how well model graders agree with people, and about their position and length biases. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="build" data-publisher="MCP" data-kind="Docs">
+          <h3><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">MCP specification · Tools</a></h3>
+          <span class="meta">MCP · Docs</span>
+          <p>Look up the messages for listing and calling tools and the two kinds of error. The lab uses a simplified version. <span class="meta neutral">AI Applications &amp; Agents</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="OWASP" data-kind="Guide">
+          <h3><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></h3>
+          <span class="meta">OWASP · Guide</span>
+          <p>Go through the main risks for LLM applications, with an example and mitigations for each. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Simon Willison" data-kind="Guide">
+          <h3><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a></h3>
+          <span class="meta">Simon Willison · Guide</span>
+          <p>See why private data, untrusted content, and external communication are dangerous together. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="OWASP" data-kind="Guide">
+          <h3><a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html">LLM Prompt Injection Prevention Cheat Sheet</a></h3>
+          <span class="meta">OWASP · Guide</span>
+          <p>Use this checklist of attack types and defenses when you write security tests. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Research" data-kind="Paper">
+          <h3><a href="https://arxiv.org/abs/2302.12173">Indirect prompt injection</a></h3>
+          <span class="meta">Research · Paper</span>
+          <p>Read an early study of attacks hidden in content that an LLM application retrieves. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="NIST" data-kind="Guide">
+          <h3><a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a></h3>
+          <span class="meta">NIST · Guide</span>
+          <p>Get a structured way to identify, measure, and manage the risks of an AI system. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Google" data-kind="Book">
+          <h3><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Site Reliability Engineering · Monitoring</a></h3>
+          <span class="meta">Google · Book</span>
+          <p>Read the chapter on latency, traffic, errors, and saturation, and on alerts worth waking up for. <span class="meta neutral">Evaluation &amp; Safety</span></p>
+        </article><article class="source-row" data-source data-branch="eval" data-publisher="Google" data-kind="Book">
+          <h3><a href="https://sre.google/workbook/canarying-releases/">SRE Workbook · Canarying releases</a></h3>
+          <span class="meta">Google · Book</span>
+          <p>See how to compare a small release with the current version before you send it all traffic. <span class="meta neutral">Evaluation &amp; Safety</span></p>
         </article></div>
     </div>
   </main>

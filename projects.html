@@ -20,7 +20,7 @@
         <span>AI Engineering Roadmap</span>
       </a>
       <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="projects.html" aria-current="page">Projects</a><a href="library.html">Library</a></nav>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="learning.html">Learning Path</a><a href="practice.html">Practice</a><a href="projects.html" aria-current="page">Projects</a><a href="library.html">Library</a></nav>
     </div>
   </header>
   <main class="page wrap" id="main">
@@ -29,7 +29,7 @@
       <p>Optional portfolio projects for readers who want to turn a topic into a repeatable comparison.</p>
     </div>
     <nav class="subnav" aria-label="Project sections">
-      <a href="#project-ideas">Project ideas</a><a href="#gpu-profile">GPU project</a><a href="#capstone">Research capstone</a><a href="#portfolio-examples">Portfolio examples</a>
+      <a href="#project-ideas">Project ideas</a><a href="#gpu-profile">GPU project</a><a href="#capstone">Research capstone</a><a href="#rubric">Rubric</a><a href="#portfolio-examples">Portfolio examples</a>
     </nav>
     <section class="block" id="project-ideas" aria-labelledby="ideas-title">
       <h2 class="section-title" id="ideas-title">Project ideas</h2>
@@ -37,36 +37,55 @@
         <p class="meta">Core project</p>
         <h3>Handbook assistant</h3>
         <p>Turn a small collection of policies into a question-answering service that cites its evidence.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>Collect 10 to 30 pages you are allowed to use. Give each one an ID and a version.</li><li>Write 40 questions, including 10 the pages cannot answer. Set 20 aside as a test set.</li><li>Build the keyword baseline from the stage lab and measure recall at 3.</li><li>Add generation with citation checks. Change one thing at a time until the development score stops improving.</li><li>Run the test set once and write up two failures.</li></ol>
         <p><strong>Evidence</strong> · A sample of answerable and unanswerable questions, retrieved passage IDs, supported-answer rate, and two failure examples.</p>
-        <div class="card-end actions"><a href="learning.html#rag">Stage 11 · Search &amp; RAG</a>
+        <div class="card-end actions"><a href="learning.html#rag">12 · Search &amp; RAG</a>
+        </div>
+      </article><article class="card" id="red-team">
+        <p class="meta">Core project</p>
+        <h3>Attack the handbook assistant</h3>
+        <p>Test your own assistant with hostile input and show that permissions hold even when the model is misled.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>List the private data, the untrusted input, and every way data can leave the system.</li><li>Write 20 attacks and 10 harmless requests that look suspicious. State the outcome that counts as a failure.</li><li>Run them on the current version and record the results before you fix anything.</li><li>Move one control from the prompt into code and run the same cases again.</li><li>Add the cases to your release gate.</li></ol>
+        <p><strong>Evidence</strong> · A data-flow sketch, results before and after for the same cases, wrongly blocked requests, and the risks you accept.</p>
+        <div class="card-end actions"><a href="learning.html#security">15 · Security &amp; safety</a>
         </div>
       </article><article class="card" id="agent-use">
         <p class="meta">Specialization project</p>
         <h3>Review an AI-generated patch</h3>
         <p>Run the same contained issue with two context briefs or two coding agents. Record the instructions, changes, and checks.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>Pick a real issue you can finish in under two hours and write its acceptance criteria.</li><li>Write a test that fails before the change.</li><li>Run the issue twice from the same commit and change only the context brief or the tool.</li><li>Review both diffs line by line. Record every correction you made.</li><li>Compare time, corrections, and test results.</li></ol>
         <p><strong>Evidence</strong> · A task brief, two comparable runs, reviewed diffs, test outcomes, and a note on where human review mattered.</p>
-        <div class="card-end actions"><a href="learning.html#coding-agents">Stage 06 · Coding agents</a>
+        <div class="card-end actions"><a href="learning.html#coding-agents">06 · Coding agents</a>
         </div>
       </article><article class="card" id="agent-build">
         <p class="meta">Specialization project</p>
         <h3>Fixed workflow versus agent</h3>
         <p>Compare an always-retrieve assistant with a bounded assistant that can choose among read-only sources.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>Take the handbook assistant as the fixed workflow.</li><li>Add a second read-only source and let a bounded agent choose between them.</li><li>Write 30 cases: some need one source, some need both, and some need neither.</li><li>Run both versions on all cases and record the reason each run stopped.</li><li>Say which version you would ship and what result would change your mind.</li></ol>
         <p><strong>Evidence</strong> · Matched cases, task success, tool counts, time, and a failure breakdown.</p>
-        <div class="card-end actions"><a href="learning.html#agents">Stage 12 · Workflows &amp; agentic AI</a>
+        <div class="card-end actions"><a href="learning.html#agents">13 · Workflows &amp; agentic AI</a>
         </div>
       </article><article class="card" id="model-comparison">
         <p class="meta">Specialization project</p>
         <h3>Compare model variants</h3>
         <p>Compare a base model, a tuned variant, and a quantized variant under the same test and runtime settings where supported.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>Choose a small model that fits on your hardware and one narrow task.</li><li>Measure the base model with your best prompt.</li><li>Fine-tune an adapter, or use a published one, and run the same test.</li><li>Quantize the best version and measure quality, size, and latency again.</li><li>Include one unrelated task to detect regressions.</li></ol>
         <p><strong>Evidence</strong> · A configuration table, task scores, artifact sizes, latency, and documented runtime differences.</p>
-        <div class="card-end actions"><a href="learning.html#quantization">Stage 10 · Quantization &amp; inference</a>
+        <div class="card-end actions"><a href="learning.html#quantization">11 · Quantization &amp; inference</a>
         </div>
       </article><article class="card" id="gpu-profile">
         <p class="meta">Specialization project</p>
         <h3>Choose a serving configuration</h3>
         <p>Choose the best observed output throughput under a p99 time-to-first-token budget of 1,000 ms. Use a repeatable live run or the recorded vLLM concurrency benchmark.</p>
+        <h4>Steps</h4>
+        <ol class="plain-list"><li>Write down the workload: input length, output length, and requests in flight.</li><li>Estimate weight and cache memory before you measure anything.</li><li>Measure at least five concurrency levels after a warm-up, or use the recorded table.</li><li>Check that latency and throughput agree, as in the stage lab.</li><li>Choose a setting and state its margin below the latency limit.</li></ol>
         <p><strong>Evidence</strong> · A table of candidate settings, the highest-throughput setting that meets the budget, and any unmeasured constraints such as peak GPU memory.</p>
-        <div class="card-end actions"><a href="learning.html#gpus">Stage 09 · GPUs &amp; CUDA</a>
+        <div class="card-end actions"><a href="learning.html#gpus">10 · GPUs &amp; CUDA</a>
         <a href="https://github.com/hx-hudson/vLLM-Inference-Benchmark/tree/55ee6f21a0d29fa3058736dc67bcfd11b48fd8da#concurrency-scaling">Read the recorded GPU benchmark ↗</a></div>
       </article></div>
     </section>
@@ -78,6 +97,14 @@
         <li><strong>Compare.</strong> Run the baseline and one change on the same held-out inputs. Explain how you handled variation and report representative failures.</li>
         <li><strong>Publish.</strong> Record versions, data sources, commands, results, and what the evidence supports. Include an architecture diagram and a repeatable evaluation.</li>
       </ol>
+    </section>
+    <section class="block" id="rubric" aria-labelledby="rubric-title">
+      <h2 class="section-title" id="rubric-title">Score your own work</h2>
+      <p>Score each row from 0 to 2 before you share a project. Improve any row that scores 0, however good the rest is.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="rubric-title"><table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">0 · Not yet</th><th scope="col">1 · Solid</th><th scope="col">2 · Strong</th></tr></thead>
+        <tbody><tr><th scope="row">Question</th><td>The goal is to try a tool.</td><td>One question that a measurement can answer.</td><td>The question names the result that would change your decision.</td></tr><tr><th scope="row">Comparison</th><td>No baseline.</td><td>A baseline and one change on the same held-out cases.</td><td>Also reports sample size and uncertainty.</td></tr><tr><th scope="row">Failures</th><td>Only successful examples.</td><td>Shows failures and the component that caused them.</td><td>Groups failures by cause and tests a fix for the largest group.</td></tr><tr><th scope="row">Reproducibility</th><td>Works on your computer.</td><td>Versions, data, and commands are recorded.</td><td>Someone else has repeated it from your notes.</td></tr><tr><th scope="row">Limits</th><td>Claims more than was measured.</td><td>Says what the evidence does not show.</td><td>Names the next experiment and why it matters.</td></tr></tbody>
+      </table></div>
     </section>
     <section class="block" id="portfolio-examples" aria-labelledby="portfolio-title">
       <h2 class="section-title" id="portfolio-title">Portfolio examples</h2>
